@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SUGAM — Mobile-First Department Store
+
+Powered by the **Nile Storefront API** (`https://api.nile.ng`).
+
+SUGAM delivers an end-to-end shopping experience from product discovery through checkout, payment gateway authorization, and authenticated customer order tracking. Inspired by Temu for catalog density and search prominence, SUGAM carries its own refined department store identity, responsive layout, and brand voice.
+
+---
+
+## Features
+
+- **Brand & Visuals:** Deep Plum (`#401735`), Warm Orange (`#FF7139`), Off-white (`#FAF8F5`), and dark text (`#211C20`) with typography in `DM Sans`.
+- **Discovery Homepage:** Built in exact specified hierarchy:
+  1. Live merchant store notice
+  2. Prominent search ("Search SUGAM") and department navigation
+  3. Featured promotion banner
+  4. Shop by category horizontal scroll and department tiles
+  5. Featured finds (`is_featured=true`)
+  6. Best sellers (`sortBy=topSellers`)
+  7. New arrivals (`sortBy=newest`)
+  8. More to explore with paginated "Load more"
+- **Search & Filter URLs:** Shareable URLs with query parameter persistence (`q`, `category`, `sortBy`, `sortOrder`, `page`).
+- **Product Cards:** Clear photography, 2-line title readability, scan-friendly prices, authentic discount percentages, quick-add for simple goods, and options selectors for variant goods.
+- **Product Detail:** Desktop split gallery, swipeable mobile gallery, image zoom, live variant selection updating price & stock in real-time, size guide modal from Nile tools, customization notes, delivery terms, and customer reviews.
+- **Server-Side Cart:** Persists across sessions using `x-anonymous-cart-id`. Distinguishes multiple variants of the same product. Reconciles catalog price changes.
+- **Authoritative Checkout:** Guest checkout, address destination, delivery calculation (never defaulting unknown rates to zero), order creation (`POST /storefront/v1/checkout`), price reconciliation check, and payment initialization (`POST /storefront/v1/checkout/:orderId/payment`).
+- **Payment Verification:** Trusted order confirmation logic preventing false positives. Shows "Payment pending" with order reference and status retry options until verified.
+- **Customer Accounts:** Passwordless 6-digit email OTP flow with cooldown timer, session token persistence, profile view, and Nile order history.
+- **Store Availability & Maintenance:** Startup call to `GET /storefront/v1/status` automatically displays branded paused/maintenance screen with contact details when merchant switches off storefront.
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
+### 1. Environment Configuration
+Copy `.env.example` to `.env.local`:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Configure your publishable key:
+```env
+NEXT_PUBLIC_NILE_API_KEY=pk_live_...
+NEXT_PUBLIC_NILE_API_URL=https://api.nile.ng
+NEXT_PUBLIC_SUGAM_CURRENCY=NGN
+```
+*(Leave `NEXT_PUBLIC_NILE_API_KEY` empty to run in built-in offline preview mode).*
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. Production Build
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Detailed Handover Documentation
+Please refer to [HANDOVER.md](./HANDOVER.md) for the complete launch checklist, verified shopping journeys, and client requirements.
