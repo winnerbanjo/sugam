@@ -170,29 +170,29 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           {/* Header Info */}
           <div>
             {product.category?.name && (
-              <span className="text-xs font-bold uppercase tracking-wider text-sugam-orange mb-1 block">
+              <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 mb-1 block">
                 {product.category.name}
               </span>
             )}
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-sugam-plum tracking-tight leading-snug">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-black tracking-tight leading-snug">
               {product.name}
             </h1>
 
             {/* Badges */}
             <div className="flex flex-wrap items-center gap-2 mt-3">
               {product.unitSold && product.unitSold > 10 && (
-                <span className="inline-flex items-center gap-1 text-xs font-bold text-sugam-plum bg-sugam-orange/15 px-2.5 py-1 rounded-full">
-                  <Sparkles className="w-3.5 h-3.5 text-sugam-orange" />
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-black bg-neutral-100 border border-neutral-200 px-2.5 py-1 rounded-full">
+                  <Sparkles className="w-3.5 h-3.5 text-black" />
                   <span>{product.unitSold}+ units ordered</span>
                 </span>
               )}
               {product.freeShipping && (
-                <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                <span className="text-xs font-bold text-neutral-900 bg-neutral-100 px-2.5 py-1 rounded-full border border-neutral-300">
                   Free Shipping
                 </span>
               )}
               {product.isPreorder && (
-                <span className="text-xs font-bold text-sugam-plum bg-sugam-plum/10 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-bold text-white bg-black px-2.5 py-1 rounded-full">
                   Pre-Order Available
                 </span>
               )}
@@ -200,16 +200,16 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
 
             {/* Price Display */}
             <div className="flex items-baseline gap-3 mt-4">
-              <span className="text-2xl sm:text-3xl font-black text-sugam-plum tracking-tight">
+              <span className="text-2xl sm:text-3xl font-black text-black tracking-tight">
                 {formatMoney(currentPrice, currency)}
               </span>
               {hasDiscount && (
                 <>
-                  <span className="text-base sm:text-lg text-sugam-muted line-through font-medium">
+                  <span className="text-base sm:text-lg text-neutral-400 line-through font-medium">
                     {formatMoney(originalPrice, currency)}
                   </span>
                   {discountPct && (
-                    <span className="bg-sugam-orange text-white text-xs font-black px-2 py-0.5 rounded-md">
+                    <span className="bg-black text-white text-xs font-black px-2 py-0.5 rounded-md">
                       -{discountPct}% OFF
                     </span>
                   )}
@@ -257,7 +257,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
                 {sizeGuide && (
                   <button
                     onClick={() => setSizeGuideOpen(true)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-sugam-orange hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-black hover:underline"
                   >
                     <Ruler className="w-3.5 h-3.5" />
                     <span>Size Guide</span>
@@ -404,30 +404,30 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           {/* Delivery & Returns Info Accordion */}
           <div className="border border-sugam-border/70 rounded-2xl p-4 bg-white space-y-3 text-xs">
             <div className="flex items-start gap-3">
-              <Truck className="w-4 h-4 text-sugam-orange shrink-0 mt-0.5" />
+              <Truck className="w-4 h-4 text-black shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-sugam-plum">Delivery Across Nigeria</p>
-                <p className="text-sugam-muted">
+                <p className="font-bold text-black">Delivery Across Nigeria</p>
+                <p className="text-neutral-500">
                   Standard dispatch in 24–48 hours. Express options available at checkout.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 border-t border-sugam-divider pt-3">
-              <RotateCcw className="w-4 h-4 text-sugam-plum shrink-0 mt-0.5" />
+              <RotateCcw className="w-4 h-4 text-black shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-sugam-plum">Returns & Guarantee</p>
-                <p className="text-sugam-muted">
+                <p className="font-bold text-black">Returns & Guarantee</p>
+                <p className="text-neutral-500">
                   7-day return guarantee on unworn items with tags attached.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3 border-t border-sugam-divider pt-3">
-              <ShieldCheck className="w-4 h-4 text-sugam-orange shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-black shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-sugam-plum">Nile Authorised Merchant</p>
-                <p className="text-sugam-muted">
+                <p className="font-bold text-black">Nile Authorised Merchant</p>
+                <p className="text-neutral-500">
                   Prices, promotions and inventory verified in real time.
                 </p>
               </div>
@@ -443,13 +443,13 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       {relatedProducts.length > 0 && (
         <section className="mt-12">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg sm:text-xl font-bold text-sugam-plum">
+            <h2 className="text-lg sm:text-xl font-bold text-black uppercase tracking-tight">
               More from {product.category?.name || 'this department'}
             </h2>
             {product.category && (
               <Link
                 href={`/search?category=${encodeURIComponent(product.category.uuid)}`}
-                className="text-xs font-bold text-sugam-orange hover:underline"
+                className="text-xs font-bold text-black hover:underline"
               >
                 View all →
               </Link>

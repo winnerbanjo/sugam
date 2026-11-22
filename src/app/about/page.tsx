@@ -17,18 +17,18 @@ export default function AboutPage() {
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 w-full py-8 sm:py-12 space-y-8">
         <div className="text-center space-y-3">
-          <span className="text-xs font-bold uppercase tracking-widest text-sugam-orange">
+          <span className="text-xs font-bold uppercase tracking-widest text-neutral-500">
             Our Department Store
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-sugam-plum tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-black tracking-tight uppercase">
             About SUGAM
           </h1>
-          <p className="text-xs sm:text-sm text-sugam-muted max-w-xl mx-auto leading-relaxed">
-            A busy, well-organised department store built for modern African retail and powered by Nile.
+          <p className="text-xs sm:text-sm text-neutral-500 max-w-xl mx-auto leading-relaxed">
+            A luxury, well-organised department store built for modern African retail and powered by Nile.
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-sugam-border/70 p-6 sm:p-10 space-y-6 text-sm text-sugam-text leading-relaxed">
+        <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-10 space-y-6 text-sm text-sugam-text leading-relaxed">
           <p>
             <strong>SUGAM</strong> was designed around a single guiding principle: when shoppers step into a department store, they should immediately see what they can buy, how much it costs, and where to find it.
           </p>
@@ -38,22 +38,22 @@ export default function AboutPage() {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-sugam-divider text-center">
-            <div className="p-4 rounded-2xl bg-sugam-bg border border-sugam-divider space-y-2">
-              <Store className="w-6 h-6 text-sugam-plum mx-auto" />
-              <h3 className="font-bold text-sugam-plum text-xs uppercase tracking-wider">Multi-Department</h3>
-              <p className="text-xs text-sugam-muted">Fashion, electronics, kitchenware, shoes and beauty essentials in one store.</p>
+            <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+              <Store className="w-6 h-6 text-black mx-auto" />
+              <h3 className="font-bold text-black text-xs uppercase tracking-wider">Multi-Department</h3>
+              <p className="text-xs text-neutral-500">Fashion, electronics, kitchenware, shoes and beauty essentials in one store.</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-sugam-bg border border-sugam-divider space-y-2">
-              <ShieldCheck className="w-6 h-6 text-sugam-orange mx-auto" />
-              <h3 className="font-bold text-sugam-plum text-xs uppercase tracking-wider">Authoritative Pricing</h3>
-              <p className="text-xs text-sugam-muted">Prices, stock, and promotional discounts are verified by Nile servers.</p>
+            <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+              <ShieldCheck className="w-6 h-6 text-black mx-auto" />
+              <h3 className="font-bold text-black text-xs uppercase tracking-wider">Authoritative Pricing</h3>
+              <p className="text-xs text-neutral-500">Prices, stock, and promotional discounts are verified by Nile servers.</p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-sugam-bg border border-sugam-divider space-y-2">
-              <Truck className="w-6 h-6 text-sugam-plum mx-auto" />
-              <h3 className="font-bold text-sugam-plum text-xs uppercase tracking-wider">Nationwide Dispatch</h3>
-              <p className="text-xs text-sugam-muted">Fast local fulfillment and direct courier shipping across all 36 states.</p>
+            <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
+              <Truck className="w-6 h-6 text-black mx-auto" />
+              <h3 className="font-bold text-black text-xs uppercase tracking-wider">Nationwide Dispatch</h3>
+              <p className="text-xs text-neutral-500">Fast local fulfillment and direct courier shipping across all 36 states.</p>
             </div>
           </div>
 

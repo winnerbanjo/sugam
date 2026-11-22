@@ -5,8 +5,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #FAF8F5;
-  --foreground: #211C20;
+  --background: #F9F9FB;
+  --foreground: #0A0A0A;
 }
 
 body {

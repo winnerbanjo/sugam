@@ -48,14 +48,14 @@ export default function CartPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 w-full py-6 sm:py-10 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-sugam-divider">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-sugam-plum tracking-tight flex items-center gap-2">
-              <ShoppingBag className="w-7 h-7 text-sugam-plum" />
+            <h1 className="text-2xl sm:text-3xl font-black text-black tracking-tight flex items-center gap-2 uppercase">
+              <ShoppingBag className="w-7 h-7 text-black" />
               <span>Shopping Cart</span>
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sugam-orange/15 text-sugam-orange">
+              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-black text-white">
                 {itemCount} {itemCount === 1 ? 'item' : 'items'}
               </span>
             </h1>
-            <p className="text-xs text-sugam-muted mt-0.5">
+            <p className="text-xs text-neutral-500 mt-0.5">
               Live server-side cart synchronized with Nile inventory authority.
             </p>
           </div>
@@ -93,26 +93,26 @@ export default function CartPage() {
 
         {/* Free Shipping Progress Indicator */}
         {subtotal > 0 && freeShippingThreshold > 0 && (
-          <div className="bg-white rounded-2xl border border-sugam-border/70 p-4">
+          <div className="bg-white rounded-2xl border border-neutral-200 p-4">
             <div className="flex items-center gap-2 text-xs font-bold mb-2">
-              <Truck className="w-4 h-4 text-sugam-orange" />
+              <Truck className="w-4 h-4 text-black" />
               {qualifiesForFreeShipping ? (
-                <span className="text-emerald-700">
-                  🎉 Congratulations! Your order qualifies for Free Nationwide Delivery.
+                <span className="text-black font-semibold">
+                  ✓ Order qualifies for Free Nationwide Delivery.
                 </span>
               ) : (
-                <span className="text-sugam-text">
+                <span className="text-black">
                   Add{' '}
-                  <strong className="text-sugam-orange">
+                  <strong className="text-black underline font-black">
                     {formatMoney(amountToFreeShipping, currency)}
                   </strong>{' '}
                   more to unlock Free Delivery (Threshold: {formatMoney(freeShippingThreshold, currency)})
                 </span>
               )}
             </div>
-            <div className="w-full bg-sugam-bg rounded-full h-2 overflow-hidden border border-sugam-divider">
+            <div className="w-full bg-neutral-100 rounded-full h-2 overflow-hidden border border-neutral-200">
               <div
-                className="bg-sugam-orange h-full rounded-full transition-all duration-500"
+                className="bg-black h-full rounded-full transition-all duration-500"
                 style={{
                   width: `${Math.min(100, Math.round((subtotal / freeShippingThreshold) * 100))}%`,
                 }}
@@ -315,8 +315,8 @@ export default function CartPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="pt-2 text-center text-[11px] text-sugam-muted flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-sugam-orange shrink-0" />
+              <div className="pt-2 text-center text-[11px] text-neutral-500 flex items-center justify-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-black shrink-0" />
                 <span>Nile Verified Authoritative Checkout</span>
               </div>
             </div>

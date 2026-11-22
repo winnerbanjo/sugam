@@ -116,10 +116,10 @@ export default function AccountPage() {
           /* Sign In Screen (Email OTP Flow) */
           <div className="max-w-md mx-auto bg-white rounded-3xl border border-sugam-border/70 p-6 sm:p-8 shadow-sm space-y-5">
             <div className="text-center space-y-2">
-              <div className="w-14 h-14 rounded-full bg-sugam-orange/15 text-sugam-orange flex items-center justify-center mx-auto mb-2">
+              <div className="w-14 h-14 rounded-full bg-neutral-100 text-black border border-neutral-200 flex items-center justify-center mx-auto mb-2">
                 <KeyRound className="w-7 h-7" />
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-sugam-plum">
+              <h1 className="text-xl sm:text-2xl font-black text-black uppercase tracking-tight">
                 {step === 'ENTER_EMAIL' ? 'Customer Sign In' : 'Enter Verification Code'}
               </h1>
               <p className="text-xs text-sugam-muted leading-relaxed">
@@ -208,7 +208,7 @@ export default function AccountPage() {
                     type="button"
                     disabled={resendTimer > 0 || isSubmitting}
                     onClick={handleResend}
-                    className="text-sugam-orange font-bold hover:underline disabled:opacity-40"
+                    className="text-black font-bold hover:underline disabled:opacity-40"
                   >
                     {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend Code'}
                   </button>
@@ -224,16 +224,16 @@ export default function AccountPage() {
           /* Signed In Dashboard: Profile & Orders */
           <div className="space-y-8">
             {/* Customer Profile Banner */}
-            <div className="bg-white rounded-3xl border border-sugam-border/70 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
+            <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-xs">
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-full bg-sugam-plum text-white font-black text-xl flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 rounded-full bg-black text-white font-black text-xl flex items-center justify-center shrink-0">
                   {customer?.fullName?.slice(0, 2).toUpperCase() || 'SU'}
                 </div>
                 <div>
-                  <h1 className="text-xl sm:text-2xl font-black text-sugam-plum">
+                  <h1 className="text-xl sm:text-2xl font-black text-black uppercase tracking-tight">
                     {customer?.fullName || 'Valued Customer'}
                   </h1>
-                  <p className="text-xs text-sugam-muted flex items-center gap-3 mt-0.5">
+                  <p className="text-xs text-neutral-500 flex items-center gap-3 mt-0.5">
                     <span>{customer?.email}</span>
                     {customer?.phone && <span>• {customer.phone}</span>}
                   </p>
@@ -242,7 +242,7 @@ export default function AccountPage() {
 
               <button
                 onClick={signOut}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-sugam-border hover:bg-red-50 hover:text-red-600 text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-neutral-200 hover:bg-red-50 hover:text-red-600 text-xs font-bold transition-colors"
               >
                 <LogOut className="w-3.5 h-3.5" />
                 <span>Sign Out</span>
@@ -252,16 +252,16 @@ export default function AccountPage() {
             {/* Order History */}
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h2 className="text-lg font-bold text-sugam-plum flex items-center gap-2">
-                  <Package className="w-5 h-5 text-sugam-orange" />
+                <h2 className="text-lg font-bold text-black flex items-center gap-2 uppercase tracking-tight">
+                  <Package className="w-5 h-5 text-black" />
                   <span>Order History</span>
-                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-sugam-border text-sugam-muted">
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-white border border-neutral-200 text-neutral-600">
                     {orders.length}
                   </span>
                 </h2>
                 <button
                   onClick={refreshOrders}
-                  className="text-xs font-bold text-sugam-plum hover:text-sugam-orange flex items-center gap-1"
+                  className="text-xs font-bold text-black hover:underline flex items-center gap-1"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Refresh</span>
@@ -269,14 +269,14 @@ export default function AccountPage() {
               </div>
 
               {orders.length === 0 ? (
-                <div className="bg-white rounded-2xl border border-sugam-border p-10 text-center space-y-3">
-                  <Package className="w-10 h-10 text-sugam-muted/50 mx-auto" />
-                  <p className="text-xs text-sugam-muted">
+                <div className="bg-white rounded-2xl border border-neutral-200 p-10 text-center space-y-3">
+                  <Package className="w-10 h-10 text-neutral-400 mx-auto" />
+                  <p className="text-xs text-neutral-500">
                     You haven&apos;t placed any orders in this department store yet.
                   </p>
                   <Link
                     href="/search"
-                    className="inline-block text-xs font-bold text-sugam-orange hover:underline"
+                    className="inline-block text-xs font-bold text-black hover:underline"
                   >
                     Start Shopping →
                   </Link>

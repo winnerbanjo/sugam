@@ -130,47 +130,45 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 w-full space-y-6 sm:space-y-10 py-4 sm:py-6">
-        {/* 3. Featured Promotion Banner (Compact, image-led, tied to a collection) */}
-        <section className="relative rounded-2xl overflow-hidden bg-gradient-to-r from-sugam-plum to-sugam-plum-light text-white shadow-sm">
+        {/* 3. Featured Brand Banner (Sleek Black & Liquid Chrome Aesthetic) */}
+        <section className="relative rounded-2xl overflow-hidden bg-black text-white border border-neutral-800 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 items-center">
-            <div className="p-6 sm:p-8 md:p-10 md:col-span-7 space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sugam-orange text-white text-[11px] font-black uppercase tracking-wider shadow-xs">
-                <Tag className="w-3 h-3" />
-                <span>Department Store Special</span>
+            <div className="p-6 sm:p-8 md:p-12 md:col-span-7 space-y-4 sm:space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-300 text-[10px] font-bold uppercase tracking-[0.25em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <span>Department Store & Archive</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-                Quality Finds for Every Department
+              <h1 className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-tight leading-tight uppercase">
+                Curated Fashion & Statement Essentials
               </h1>
-              <p className="text-xs sm:text-sm text-white/80 max-w-md leading-relaxed">
-                Shop curated apparel, personal tech, cookware and everyday lifestyle accessories with same-day dispatch from our central Lagos store.
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed font-normal">
+                Discover curated designer apparel, footwear, accessories and luxury goods with verified inventory authority and nationwide express delivery.
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
                   href="/search?sortBy=topSellers"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sugam-orange hover:bg-sugam-orange-hover text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-neutral-200 text-black text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95"
                 >
                   <span>Shop Best Sellers</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
                   href="/categories"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold backdrop-blur-xs transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider transition-colors"
                 >
-                  Explore All Categories
+                  All Departments
                 </Link>
               </div>
             </div>
 
-            <div className="hidden md:block md:col-span-5 h-full min-h-[260px] relative">
-              <img
-                src={
-                  store?.banner ||
-                  'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80'
-                }
-                alt="SUGAM Department Store"
-                className="w-full h-full object-cover object-center absolute inset-0"
-              />
-              <div className="absolute inset-0 bg-gradient-to-r from-sugam-plum via-transparent to-transparent" />
+            <div className="flex items-center justify-center p-6 md:p-8 md:col-span-5 relative">
+              <div className="relative w-48 h-48 sm:w-60 sm:h-60 rounded-2xl overflow-hidden bg-black ring-1 ring-neutral-800 shadow-2xl flex items-center justify-center group">
+                <img
+                  src="/images/logo.jpg"
+                  alt="SUGAM Official Logo"
+                  className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -180,14 +178,14 @@ export default function HomePage() {
           <section>
             <div className="flex items-center justify-between mb-3 sm:mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-5 rounded-full bg-sugam-orange" />
-                <h2 className="text-base sm:text-lg font-bold text-sugam-plum">
+                <div className="w-1.5 h-4 rounded-full bg-black" />
+                <h2 className="text-base sm:text-lg font-bold text-black uppercase tracking-tight">
                   Shop by Department
                 </h2>
               </div>
               <Link
                 href="/categories"
-                className="text-xs font-bold text-sugam-orange hover:text-sugam-orange-hover flex items-center gap-0.5"
+                className="text-xs font-bold text-black hover:underline flex items-center gap-0.5"
               >
                 <span>All Categories</span>
                 <ChevronRight className="w-4 h-4" />
@@ -234,16 +232,16 @@ export default function HomePage() {
           <section>
             <div className="flex items-center justify-between mb-3 sm:mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-sugam-orange/15 text-sugam-orange flex items-center justify-center">
+                <div className="w-6 h-6 rounded-lg bg-black text-white flex items-center justify-center">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-sugam-plum">
+                <h2 className="text-base sm:text-lg font-bold text-black uppercase tracking-tight">
                   Featured Finds
                 </h2>
               </div>
               <Link
                 href="/search?is_featured=true"
-                className="text-xs font-bold text-sugam-orange hover:underline flex items-center gap-0.5"
+                className="text-xs font-bold text-black hover:underline flex items-center gap-0.5"
               >
                 <span>View all</span>
                 <ChevronRight className="w-4 h-4" />
@@ -263,16 +261,16 @@ export default function HomePage() {
           <section>
             <div className="flex items-center justify-between mb-3 sm:mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-red-100 text-red-600 flex items-center justify-center">
+                <div className="w-6 h-6 rounded-lg bg-black text-white flex items-center justify-center">
                   <Flame className="w-3.5 h-3.5" />
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-sugam-plum">
+                <h2 className="text-base sm:text-lg font-bold text-black uppercase tracking-tight">
                   Best Sellers
                 </h2>
               </div>
               <Link
                 href="/search?sortBy=topSellers"
-                className="text-xs font-bold text-sugam-orange hover:underline flex items-center gap-0.5"
+                className="text-xs font-bold text-black hover:underline flex items-center gap-0.5"
               >
                 <span>View all</span>
                 <ChevronRight className="w-4 h-4" />
@@ -292,16 +290,16 @@ export default function HomePage() {
           <section>
             <div className="flex items-center justify-between mb-3 sm:mb-4">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <div className="w-6 h-6 rounded-lg bg-black text-white flex items-center justify-center">
                   <Clock className="w-3.5 h-3.5" />
                 </div>
-                <h2 className="text-base sm:text-lg font-bold text-sugam-plum">
+                <h2 className="text-base sm:text-lg font-bold text-black uppercase tracking-tight">
                   New Arrivals
                 </h2>
               </div>
               <Link
                 href="/search?sortBy=newest"
-                className="text-xs font-bold text-sugam-orange hover:underline flex items-center gap-0.5"
+                className="text-xs font-bold text-black hover:underline flex items-center gap-0.5"
               >
                 <span>View all</span>
                 <ChevronRight className="w-4 h-4" />

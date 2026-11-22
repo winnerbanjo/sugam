@@ -21,65 +21,65 @@ export default function DeliveryPage() {
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 w-full py-8 sm:py-12 space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sugam-orange/15 text-sugam-orange text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-black border border-neutral-200 text-xs font-bold uppercase tracking-wider">
             <Truck className="w-3.5 h-3.5" />
             <span>Fulfillment Policy</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-sugam-plum tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-black tracking-tight uppercase">
             Delivery & Shipping Information
           </h1>
-          <p className="text-xs sm:text-sm text-sugam-muted max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-neutral-500 max-w-lg mx-auto">
             Everything you need to know about dispatch timelines, shipping fees, and courier handling.
           </p>
         </div>
 
-        <div className="bg-white rounded-3xl border border-sugam-border/70 p-6 sm:p-10 space-y-6 text-sm text-sugam-text leading-relaxed">
-          <div className="p-4 rounded-2xl bg-sugam-bg border border-sugam-divider flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-white rounded-3xl border border-neutral-200 p-6 sm:p-10 space-y-6 text-sm text-sugam-text leading-relaxed">
+          <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span className="text-xs font-bold uppercase text-sugam-orange block mb-1">
+              <span className="text-xs font-bold uppercase text-neutral-500 block mb-1">
                 Active Shipping Rule
               </span>
-              <p className="text-sm font-bold text-sugam-plum">
+              <p className="text-sm font-bold text-black">
                 Free Delivery on all orders of {formatMoney(freeThreshold, currency)} and above.
               </p>
-              <p className="text-xs text-sugam-muted mt-0.5">
+              <p className="text-xs text-neutral-500 mt-0.5">
                 Standard delivery rate for smaller orders: {formatMoney(standardFee, currency)}.
               </p>
             </div>
             <Link
               href="/search"
-              className="px-4 py-2 rounded-xl bg-sugam-plum text-white text-xs font-bold text-center shrink-0"
+              className="px-4 py-2 rounded-xl bg-black text-white text-xs font-bold text-center shrink-0 hover:bg-neutral-800"
             >
               Shop Qualifying Items
             </Link>
           </div>
 
           <section className="space-y-3">
-            <h2 className="text-base font-bold text-sugam-plum flex items-center gap-2">
-              <Clock className="w-4 h-4 text-sugam-orange" />
+            <h2 className="text-base font-bold text-black flex items-center gap-2 uppercase tracking-tight">
+              <Clock className="w-4 h-4 text-black" />
               <span>Dispatch & Delivery Schedules</span>
             </h2>
-            <ul className="space-y-2 text-xs sm:text-sm list-disc pl-5 text-sugam-muted">
+            <ul className="space-y-2 text-xs sm:text-sm list-disc pl-5 text-neutral-500">
               <li>
-                <strong className="text-sugam-text">Lagos Island & Mainland:</strong> Orders confirmed before 1:00 PM WAT typically arrive within 24 to 48 business hours.
+                <strong className="text-black">Lagos Island & Mainland:</strong> Orders confirmed before 1:00 PM WAT typically arrive within 24 to 48 business hours.
               </li>
               <li>
-                <strong className="text-sugam-text">Abuja & Port Harcourt:</strong> Courier transit averages 2 to 3 business days.
+                <strong className="text-black">Abuja & Port Harcourt:</strong> Courier transit averages 2 to 3 business days.
               </li>
               <li>
-                <strong className="text-sugam-text">Other States & Regional Zones:</strong> Dispatched via partner freight networks within 3 to 5 business days.
+                <strong className="text-black">Other States & Regional Zones:</strong> Dispatched via partner freight networks within 3 to 5 business days.
               </li>
             </ul>
           </section>
 
           <section className="space-y-3 pt-4 border-t border-sugam-divider">
-            <h2 className="text-base font-bold text-sugam-plum flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-sugam-plum" />
+            <h2 className="text-base font-bold text-black flex items-center gap-2 uppercase tracking-tight">
+              <ShieldCheck className="w-4 h-4 text-black" />
               <span>Order Tracking</span>
             </h2>
-            <p className="text-xs sm:text-sm text-sugam-muted leading-relaxed">
+            <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed">
               Once an order is created and paid, you can view its authoritative fulfillment and payment status at any time in your{' '}
-              <Link href="/account" className="text-sugam-orange font-bold hover:underline">
+              <Link href="/account" className="text-black font-bold hover:underline">
                 Customer Account
               </Link>
               . You will also receive dispatch SMS or email confirmations from the courier.

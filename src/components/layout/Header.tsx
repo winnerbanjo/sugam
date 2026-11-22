@@ -56,15 +56,23 @@ export function Header() {
       {/* Main Header Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-6">
-          {/* Brand Wordmark Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0 group">
-            <span className="text-2xl sm:text-3xl font-black tracking-tight text-sugam-plum uppercase flex items-center">
-              SUGAM
-              <span className="inline-block w-2 h-2 rounded-full bg-sugam-orange ml-1 mb-1 group-hover:scale-125 transition-transform" />
-            </span>
-            <span className="hidden lg:inline-block text-[11px] font-bold uppercase tracking-widest text-sugam-muted/80 pl-2 border-l border-sugam-divider">
-              Department Store
-            </span>
+          {/* Official Brand Logo & Wordmark */}
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+            <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-black ring-1 ring-neutral-800 flex items-center justify-center shrink-0 shadow-sm group-hover:ring-black transition-all">
+              <img
+                src="/images/logo.jpg"
+                alt="SUGAM"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+              />
+            </div>
+            <div className="flex flex-col">
+              <span className="text-xl sm:text-2xl font-black tracking-[0.2em] text-black uppercase leading-none">
+                SUGAM
+              </span>
+              <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-neutral-400 mt-0.5">
+                Department Store
+              </span>
+            </div>
           </Link>
 
           {/* Desktop Search Bar (Wide & Prominent in centre) */}
@@ -119,7 +127,7 @@ export function Header() {
               <div className="relative">
                 <ShoppingBag className="w-5 h-5" />
                 {itemCount > 0 && (
-                  <span className="absolute -top-2.5 -right-2.5 bg-sugam-orange text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-xs ring-2 ring-white">
+                  <span className="absolute -top-2.5 -right-2.5 bg-black text-white text-[10px] font-black w-5 h-5 rounded-full flex items-center justify-center shadow-xs ring-2 ring-white">
                     {itemCount > 99 ? '99+' : itemCount}
                   </span>
                 )}
@@ -176,9 +184,9 @@ export function Header() {
           <div className="flex items-center gap-4 shrink-0 text-sugam-muted pl-4 border-l border-sugam-divider">
             <Link
               href="/search?sortBy=topSellers"
-              className="hover:text-sugam-orange transition-colors flex items-center gap-1 font-bold text-sugam-text"
+              className="hover:text-black transition-colors flex items-center gap-1 font-bold text-sugam-text"
             >
-              <Sparkles className="w-3.5 h-3.5 text-sugam-orange" />
+              <Sparkles className="w-3.5 h-3.5 text-black" />
               <span>Best Sellers</span>
             </Link>
             <Link

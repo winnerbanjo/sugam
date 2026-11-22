@@ -134,7 +134,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
             </p>
             <button
               onClick={() => setModalOpen(true)}
-              className="text-xs font-bold text-sugam-orange hover:underline"
+              className="text-xs font-bold text-black hover:underline"
             >
               Share your purchase experience
             </button>

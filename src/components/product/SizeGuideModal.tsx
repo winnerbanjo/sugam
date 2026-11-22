@@ -18,7 +18,7 @@ export function SizeGuideModal({ isOpen, onClose, sizeGuide }: SizeGuideModalPro
       <div className="bg-white rounded-2xl max-w-lg w-full p-6 relative max-h-[85vh] overflow-y-auto border border-sugam-border shadow-xl">
         <div className="flex items-center justify-between pb-4 border-b border-sugam-divider mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-sugam-orange/15 text-sugam-orange flex items-center justify-center">
+            <div className="w-8 h-8 rounded-full bg-neutral-100 text-black border border-neutral-200 flex items-center justify-center">
               <Ruler className="w-4 h-4" />
             </div>
             <div>

@@ -14,11 +14,11 @@ export default function PrivacyPage() {
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 w-full py-8 sm:py-12 space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sugam-orange/15 text-sugam-orange text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-black border border-neutral-200 text-xs font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Data Protection</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-sugam-plum tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-black tracking-tight uppercase">
             Privacy Policy
           </h1>
           <p className="text-xs sm:text-sm text-sugam-muted max-w-lg mx-auto">

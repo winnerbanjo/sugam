@@ -239,7 +239,7 @@ export default function CheckoutPage() {
                   1. Contact Information
                 </h2>
                 {!isAuthenticated && (
-                  <Link href="/account" className="text-xs font-bold text-sugam-orange hover:underline">
+                  <Link href="/account" className="text-xs font-bold text-black hover:underline">
                     Have an account? Sign in
                   </Link>
                 )}
@@ -352,7 +352,7 @@ export default function CheckoutPage() {
                   </label>
                   <div className="p-3 rounded-xl border border-sugam-border bg-sugam-bg flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
-                      <Truck className="w-4 h-4 text-sugam-orange" />
+                      <Truck className="w-4 h-4 text-black" />
                       <span className="font-semibold text-sugam-plum">{deliveryZone}</span>
                     </div>
                     <span className="font-black text-sugam-plum">
@@ -490,9 +490,9 @@ export default function CheckoutPage() {
                   <span className="text-sugam-muted">Reviewed amount:</span>
                   <span className="line-through">{formatMoney(priceMismatchModal.reviewedTotal, currency)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-sm text-sugam-plum">
+                <div className="flex justify-between font-bold text-sm text-black">
                   <span>Authoritative amount:</span>
-                  <span className="text-sugam-orange">{formatMoney(priceMismatchModal.authoritativeTotal, currency)}</span>
+                  <span className="text-black font-black">{formatMoney(priceMismatchModal.authoritativeTotal, currency)}</span>
                 </div>
               </div>
 

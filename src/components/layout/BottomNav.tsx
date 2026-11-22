@@ -45,14 +45,14 @@ export function BottomNav() {
                   strokeWidth={isActive ? 2.5 : 2}
                 />
                 {item.badge !== undefined && item.badge > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 bg-sugam-orange text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white">
+                  <span className="absolute -top-1.5 -right-2.5 bg-black text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white">
                     {item.badge > 99 ? '99+' : item.badge}
                   </span>
                 )}
               </div>
               <span className="text-[10px] mt-1 tracking-tight">{item.label}</span>
               {isActive && (
-                <span className="absolute top-0 w-8 h-0.5 bg-sugam-plum rounded-full" />
+                <span className="absolute top-0 w-8 h-0.5 bg-black rounded-full" />
               )}
             </Link>
           );

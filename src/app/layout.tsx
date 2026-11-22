@@ -5,16 +5,20 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: {
     template: "%s | SUGAM",
-    default: "SUGAM — Busy, Well-Organised Department Store",
+    default: "SUGAM — Luxury Department Store & Curated Archive",
   },
-  description: "Mobile-first department store powered by Nile. Discover fashion, electronics, lifestyle and more.",
+  description: "Official SUGAM Department Store. High-fashion apparel, directional footwear, and curated statement essentials with nationwide express delivery.",
+  icons: {
+    icon: "/images/logo.jpg",
+    apple: "/images/logo.jpg",
+  },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#401735",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -24,7 +28,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen bg-sugam-bg text-sugam-text font-sans antialiased selection:bg-sugam-orange/20 selection:text-sugam-plum pb-20 md:pb-0">
+      <body className="min-h-screen bg-sugam-bg text-sugam-text font-sans antialiased selection:bg-black selection:text-white pb-20 md:pb-0">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

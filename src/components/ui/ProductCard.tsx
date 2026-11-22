@@ -82,17 +82,17 @@ export function ProductCard({ product, currency = 'NGN' }: ProductCardProps) {
         {/* Promo badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1 items-start z-10">
           {hasDiscount && discountPct && (
-            <span className="bg-sugam-orange text-white text-[10px] sm:text-[11px] font-black px-1.5 sm:px-2 py-0.5 rounded-md shadow-xs">
+            <span className="bg-black text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-xs tracking-wider">
               -{discountPct}%
             </span>
           )}
           {product.freeShipping && (
-            <span className="bg-emerald-600 text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded shadow-xs">
+            <span className="bg-neutral-900 text-neutral-100 border border-neutral-700 text-[9px] font-semibold px-2 py-0.5 rounded shadow-xs">
               Free Delivery
             </span>
           )}
           {product.isPreorder && (
-            <span className="bg-sugam-plum text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded shadow-xs">
+            <span className="bg-neutral-800 text-white text-[9px] font-semibold px-2 py-0.5 rounded shadow-xs">
               Pre-Order
             </span>
           )}

@@ -28,14 +28,14 @@ export default function ContactPage() {
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 w-full py-8 sm:py-12 space-y-8">
         <div className="text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sugam-orange/15 text-sugam-orange text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-100 text-black border border-neutral-200 text-xs font-bold uppercase tracking-wider">
             <HelpCircle className="w-3.5 h-3.5" />
             <span>Customer Assistance</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black text-sugam-plum tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-black tracking-tight uppercase">
             Contact SUGAM Department Store
           </h1>
-          <p className="text-xs sm:text-sm text-sugam-muted max-w-lg mx-auto">
+          <p className="text-xs sm:text-sm text-neutral-500 max-w-lg mx-auto">
             Need help with an order, size guidance, or corporate enquiries? Reach our merchant support team through any of the channels below.
           </p>
         </div>
@@ -54,10 +54,10 @@ export default function ContactPage() {
                   <MessageCircle className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-sugam-plum group-hover:text-emerald-700 transition-colors">
+                  <h2 className="text-base font-bold text-black group-hover:text-emerald-700 transition-colors uppercase tracking-tight">
                     WhatsApp Direct Desk
                   </h2>
-                  <p className="text-xs text-sugam-muted mt-1">
+                  <p className="text-xs text-neutral-500 mt-1">
                     Fastest responses for order updates, delivery checks, and instant inquiries.
                   </p>
                 </div>
@@ -71,14 +71,14 @@ export default function ContactPage() {
 
           {/* Phone Call */}
           {contact?.phone && (
-            <div className="bg-white rounded-2xl border border-sugam-border/70 p-6 flex flex-col justify-between hover:shadow-sm transition-shadow">
+            <div className="bg-white rounded-2xl border border-neutral-200 p-6 flex flex-col justify-between hover:shadow-sm transition-shadow">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-sugam-plum/10 text-sugam-plum flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-neutral-100 text-black border border-neutral-200 flex items-center justify-center">
                   <Phone className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-sugam-plum">Telephone Support</h2>
-                  <p className="text-xs text-sugam-muted mt-1">
+                  <h2 className="text-base font-bold text-black uppercase tracking-tight">Telephone Support</h2>
+                  <p className="text-xs text-neutral-500 mt-1">
                     Available Monday to Saturday, 8:00 AM – 7:00 PM WAT.
                   </p>
                 </div>
@@ -86,7 +86,7 @@ export default function ContactPage() {
               <div className="pt-4 mt-4 border-t border-sugam-divider">
                 <a
                   href={`tel:${contact.phone}`}
-                  className="text-xs font-bold text-sugam-plum hover:underline"
+                  className="text-xs font-bold text-black hover:underline"
                 >
                   {contact.phone}
                 </a>
@@ -96,14 +96,14 @@ export default function ContactPage() {
 
           {/* Email Support */}
           {contact?.email && (
-            <div className="bg-white rounded-2xl border border-sugam-border/70 p-6 flex flex-col justify-between hover:shadow-sm transition-shadow">
+            <div className="bg-white rounded-2xl border border-neutral-200 p-6 flex flex-col justify-between hover:shadow-sm transition-shadow">
               <div className="space-y-3">
-                <div className="w-12 h-12 rounded-xl bg-sugam-orange/15 text-sugam-orange flex items-center justify-center">
+                <div className="w-12 h-12 rounded-xl bg-neutral-100 text-black border border-neutral-200 flex items-center justify-center">
                   <Mail className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold text-sugam-plum">Email Inquiries</h2>
-                  <p className="text-xs text-sugam-muted mt-1">
+                  <h2 className="text-base font-bold text-black uppercase tracking-tight">Email Inquiries</h2>
+                  <p className="text-xs text-neutral-500 mt-1">
                     Send detailed messages, wholesale questions, or invoice requests.
                   </p>
                 </div>
@@ -111,7 +111,7 @@ export default function ContactPage() {
               <div className="pt-4 mt-4 border-t border-sugam-divider">
                 <a
                   href={`mailto:${contact.email}`}
-                  className="text-xs font-bold text-sugam-orange hover:underline truncate block"
+                  className="text-xs font-bold text-black hover:underline truncate block"
                 >
                   {contact.email}
                 </a>

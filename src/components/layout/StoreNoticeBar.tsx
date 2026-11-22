@@ -11,10 +11,10 @@ export function StoreNoticeBar() {
   if (!storeNotice || dismissed) return null;
 
   return (
-    <div className="bg-sugam-plum text-white text-xs sm:text-sm py-2 px-4 relative z-40">
+    <div className="bg-black text-white text-xs py-2 px-4 relative z-40 border-b border-neutral-800">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 mx-auto text-center font-medium">
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-sugam-orange text-white shrink-0">
+        <div className="flex items-center gap-2 mx-auto text-center font-medium tracking-wide">
+          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-neutral-800 text-white shrink-0">
             <Megaphone className="w-3 h-3" />
           </span>
           <span className="line-clamp-1">{storeNotice}</span>

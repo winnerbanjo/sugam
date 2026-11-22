@@ -48,45 +48,45 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     return (
       <div className="min-h-screen bg-sugam-bg flex flex-col justify-between p-6 text-sugam-text">
         <header className="max-w-md mx-auto w-full pt-12 text-center">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <span className="text-3xl font-black tracking-tight text-sugam-plum uppercase">SUGAM</span>
-            <span className="text-xs font-bold px-2 py-0.5 rounded bg-sugam-orange/15 text-sugam-orange uppercase tracking-wider">
-              {storeInfo.name}
-            </span>
+          <div className="inline-flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-full overflow-hidden bg-black ring-1 ring-neutral-800 flex items-center justify-center shrink-0">
+              <img src="/images/logo.jpg" alt="SUGAM" className="w-full h-full object-cover" />
+            </div>
+            <span className="text-2xl font-black tracking-[0.2em] text-black uppercase">SUGAM</span>
           </div>
         </header>
 
-        <main className="max-w-md mx-auto w-full bg-white rounded-2xl p-8 border border-sugam-border/60 shadow-sm text-center">
-          <div className="w-16 h-16 rounded-full bg-sugam-orange/10 text-sugam-orange flex items-center justify-center mx-auto mb-6">
-            {isPaused ? <Clock className="w-8 h-8" /> : <AlertTriangle className="w-8 h-8 text-amber-500" />}
+        <main className="max-w-md mx-auto w-full bg-white rounded-2xl p-8 border border-neutral-200 shadow-sm text-center">
+          <div className="w-16 h-16 rounded-full bg-neutral-100 text-black border border-neutral-200 flex items-center justify-center mx-auto mb-6">
+            {isPaused ? <Clock className="w-8 h-8" /> : <AlertTriangle className="w-8 h-8 text-black" />}
           </div>
 
-          <h1 className="text-2xl font-bold text-sugam-plum mb-3">
+          <h1 className="text-2xl font-black text-black uppercase tracking-tight mb-3">
             {isPaused ? 'We are Temporarily Closed' : 'Store Currently Unavailable'}
           </h1>
 
-          <p className="text-sugam-muted mb-6 leading-relaxed">
+          <p className="text-neutral-500 mb-6 leading-relaxed text-sm">
             {status.message || (isPaused 
               ? 'Our storefront is temporarily closed while the merchant updates catalog inventory and prepares new arrivals.'
               : 'This store is currently unavailable. Please check back shortly or reach out to our team.')}
           </p>
 
           {storeInfo.notice && (
-            <div className="bg-sugam-bg rounded-xl p-4 mb-6 border border-sugam-divider text-sm text-left">
-              <span className="font-bold text-xs uppercase tracking-wider text-sugam-orange block mb-1">
+            <div className="bg-neutral-50 rounded-xl p-4 mb-6 border border-neutral-200 text-sm text-left">
+              <span className="font-bold text-xs uppercase tracking-wider text-black block mb-1">
                 Merchant Notice
               </span>
-              <p className="text-sugam-text font-medium">{storeInfo.notice}</p>
+              <p className="text-black font-medium">{storeInfo.notice}</p>
             </div>
           )}
 
-          <div className="space-y-3 pt-2 text-sm border-t border-sugam-divider">
+          <div className="space-y-3 pt-2 text-sm border-t border-neutral-200">
             {storeInfo.phone && (
               <a
                 href={`tel:${storeInfo.phone}`}
-                className="flex items-center justify-center gap-2 p-3 rounded-xl border border-sugam-border hover:bg-sugam-bg transition-colors font-medium"
+                className="flex items-center justify-center gap-2 p-3 rounded-xl border border-neutral-200 hover:bg-neutral-50 transition-colors font-medium text-black"
               >
-                <Phone className="w-4 h-4 text-sugam-orange" />
+                <Phone className="w-4 h-4 text-black" />
                 <span>Call {storeInfo.phone}</span>
               </a>
             )}
