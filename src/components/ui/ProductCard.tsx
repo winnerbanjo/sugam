@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Product } from '@/types/nile';
-import { formatMoney, getDiscountPercentage } from '@/lib/nile/config';
+import { formatMoney, getDiscountPercentage, parseImageUrl } from '@/lib/nile/config';
 import { useCart } from '@/context/CartContext';
 import { ShoppingBag, Check, Plus, AlertCircle, ArrowRight } from 'lucide-react';
 
@@ -17,6 +17,7 @@ export function ProductCard({ product, currency = 'NGN' }: ProductCardProps) {
   const [justAdded, setJustAdded] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
 
+  const mainImage = parseImageUrl(product.imageUrl);
   const effectivePrice = product.discountedPrice ?? product.price;
   const hasDiscount = product.discountedPrice != null && product.discountedPrice < product.price;
   const discountPct = getDiscountPercentage(product.price, product.discountedPrice);
@@ -56,9 +57,9 @@ export function ProductCard({ product, currency = 'NGN' }: ProductCardProps) {
     <div className="group relative bg-white rounded-xl sm:rounded-2xl border border-sugam-border/70 hover:border-sugam-plum/40 overflow-hidden shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between">
       {/* Product Image Link */}
       <Link href={`/product/${product.uuid}`} className="relative block aspect-square bg-sugam-bg overflow-hidden">
-        {product.imageUrl ? (
+        {mainImage ? (
           <img
-            src={product.imageUrl}
+            src={mainImage}
             alt={product.name}
             loading="lazy"
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"

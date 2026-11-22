@@ -8,7 +8,7 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import { Footer } from '@/components/layout/Footer';
 import { useCart } from '@/context/CartContext';
 import { useStore } from '@/context/StoreContext';
-import { formatMoney } from '@/lib/nile/config';
+import { formatMoney, parseImageUrl } from '@/lib/nile/config';
 import {
   ShoppingBag,
   Trash2,
@@ -155,7 +155,7 @@ export default function CartPage() {
                   ? line.variant.attributes.map((a) => a.attribute.name).join(' · ')
                   : null;
                 const lineTotal = line.price * line.quantity;
-                const photo = line.product?.imageUrl;
+                const photo = parseImageUrl(line.product?.imageUrl);
 
                 return (
                   <div

@@ -36,3 +36,75 @@ export function getDiscountPercentage(originalPrice: number, discountedPrice: nu
   const pct = Math.round(((originalPrice - discountedPrice) / originalPrice) * 100);
   return pct > 0 ? pct : null;
 }
+
+/**
+ * Handle Nile image fields that can be raw URLs, JSON stringified arrays, or array of strings
+ */
+export function parseImageUrl(url: string | null | undefined): string {
+  if (!url) return '';
+  if (typeof url === 'string') {
+    const trimmed = url.trim();
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return String(parsed[0] || '').trim();
+        }
+      } catch {
+        // if parse fails, strip quotes and brackets
+        const match = trimmed.match(/https?:\/\/[^"\',\]\s]+/);
+        if (match) return match[0];
+      }
+    }
+    return trimmed;
+  }
+  return '';
+}
+
+export function parseImageUrls(urls: any, fallbackUrl?: string | null): string[] {
+  const result: string[] = [];
+
+  if (Array.isArray(urls)) {
+    for (const item of urls) {
+      if (typeof item === 'string') {
+        const trimmed = item.trim();
+        if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (Array.isArray(parsed)) {
+              parsed.forEach((p) => {
+                const s = String(p || '').trim();
+                if (s) result.push(s);
+              });
+            }
+          } catch {}
+        } else if (trimmed) {
+          result.push(trimmed);
+        }
+      }
+    }
+  } else if (typeof urls === 'string') {
+    const trimmed = urls.trim();
+    if (trimmed.startsWith('[') && trimmed.endsWith(']')) {
+      try {
+        const parsed = JSON.parse(trimmed);
+        if (Array.isArray(parsed)) {
+          parsed.forEach((p) => {
+            const s = String(p || '').trim();
+            if (s) result.push(s);
+          });
+        }
+      } catch {}
+    } else if (trimmed) {
+      result.push(trimmed);
+    }
+  }
+
+  if (result.length === 0 && fallbackUrl) {
+    const single = parseImageUrl(fallbackUrl);
+    if (single) result.push(single);
+  }
+
+  return result.filter(Boolean);
+}
+

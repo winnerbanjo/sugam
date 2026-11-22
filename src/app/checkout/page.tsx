@@ -8,7 +8,7 @@ import { Footer } from '@/components/layout/Footer';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
 import { useStore } from '@/context/StoreContext';
-import { formatMoney } from '@/lib/nile/config';
+import { formatMoney, parseImageUrl } from '@/lib/nile/config';
 import { nile } from '@/lib/nile/client';
 import { CheckoutResponseObject } from '@/types/nile';
 import {
@@ -402,8 +402,8 @@ export default function CheckoutPage() {
                 return (
                   <div key={`${line.productId}-${line.variantID || 'def'}`} className="py-2.5 flex items-center gap-3 text-xs">
                     <div className="w-12 h-12 rounded-lg bg-sugam-bg overflow-hidden border border-sugam-divider shrink-0">
-                      {line.product?.imageUrl ? (
-                        <img src={line.product.imageUrl} alt={line.product.name} className="w-full h-full object-cover" />
+                      {parseImageUrl(line.product?.imageUrl) ? (
+                        <img src={parseImageUrl(line.product?.imageUrl)} alt={line.product?.name} className="w-full h-full object-cover" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center font-bold text-[10px] text-sugam-muted">
                           SUGAM

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Product, ProductVariant, SizeGuideTool } from '@/types/nile';
-import { formatMoney, getDiscountPercentage } from '@/lib/nile/config';
+import { formatMoney, getDiscountPercentage, parseImageUrls } from '@/lib/nile/config';
 import { useCart } from '@/context/CartContext';
 import { useStore } from '@/context/StoreContext';
 import { nile } from '@/lib/nile/client';
@@ -160,7 +160,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
         {/* Left Column: Gallery */}
         <div className="lg:col-span-7">
           <ImageGallery
-            images={product.imageUrls && product.imageUrls.length > 0 ? product.imageUrls : [product.imageUrl || '']}
+            images={parseImageUrls(product.imageUrls, product.imageUrl)}
             productName={product.name}
           />
         </div>

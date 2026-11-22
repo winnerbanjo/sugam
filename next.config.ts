@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
+        hostname: 'nile-object-storage.ams3.digitaloceanspaces.com',
+      },
+      {
+        protocol: 'https',
         hostname: 'cdn.nile.ng',
       },
       {

@@ -11,6 +11,7 @@ import { ProductCard } from '@/components/ui/ProductCard';
 import { Category, Product } from '@/types/nile';
 import { nile } from '@/lib/nile/client';
 import { useStore } from '@/context/StoreContext';
+import { parseImageUrl } from '@/lib/nile/config';
 import {
   Sparkles,
   Flame,
@@ -202,9 +203,9 @@ export default function HomePage() {
                   className="flex-shrink-0 w-28 sm:w-auto group flex flex-col items-center bg-white rounded-xl sm:rounded-2xl p-3 border border-sugam-border/70 hover:border-sugam-plum/40 hover:shadow-sm transition-all text-center"
                 >
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-sugam-bg overflow-hidden mb-2 border border-sugam-divider group-hover:scale-105 transition-transform">
-                    {cat.imageUrl ? (
+                    {parseImageUrl(cat.imageUrl) ? (
                       <img
-                        src={cat.imageUrl}
+                        src={parseImageUrl(cat.imageUrl)}
                         alt={cat.name}
                         className="w-full h-full object-cover"
                       />

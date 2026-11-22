@@ -7,6 +7,7 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import { Footer } from '@/components/layout/Footer';
 import { Category } from '@/types/nile';
 import { nile } from '@/lib/nile/client';
+import { parseImageUrl } from '@/lib/nile/config';
 import { Layers, ArrowRight, ChevronRight } from 'lucide-react';
 
 export default function CategoriesPage() {
@@ -62,9 +63,9 @@ export default function CategoriesPage() {
                 className="group bg-white rounded-2xl border border-sugam-border/70 hover:border-sugam-plum/40 p-4 sm:p-5 flex items-center gap-4 shadow-xs hover:shadow-md transition-all"
               >
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-sugam-bg overflow-hidden border border-sugam-divider shrink-0 group-hover:scale-105 transition-transform">
-                  {cat.imageUrl ? (
+                  {parseImageUrl(cat.imageUrl) ? (
                     <img
-                      src={cat.imageUrl}
+                      src={parseImageUrl(cat.imageUrl)}
                       alt={cat.name}
                       className="w-full h-full object-cover"
                     />
