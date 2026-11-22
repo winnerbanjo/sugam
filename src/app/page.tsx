@@ -61,10 +61,18 @@ export default function HomePage() {
           const seenIds = new Set<string>();
 
           const featList: Product[] = [];
-          featRes.products.forEach((p) => {
-            featList.push(p);
-            seenIds.add(p.uuid);
-          });
+          if (featRes.products && featRes.products.length > 0) {
+            featRes.products.forEach((p) => {
+              featList.push(p);
+              seenIds.add(p.uuid);
+            });
+          } else if (topRes.products && topRes.products.length > 0) {
+            // When no products are explicitly flagged is_featured=true in Nile dashboard, feature the top catalogue finds
+            topRes.products.slice(0, 6).forEach((p) => {
+              featList.push(p);
+              seenIds.add(p.uuid);
+            });
+          }
           setFeaturedProducts(featList);
 
           const topList: Product[] = [];

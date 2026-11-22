@@ -74,22 +74,14 @@ class NileClient {
     return headers;
   }
 
-  private getBaseUrl(): string {
-    if (typeof window !== 'undefined') {
-      return '/api/nile';
-    }
-    return this.baseUrl;
-  }
-
   private async request<T>(
     endpoint: string,
     options: RequestInit = {},
     cartId?: string | null,
     customerToken?: string | null
   ): Promise<T> {
-    const base = this.getBaseUrl();
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-    const url = `${base}${cleanEndpoint}`;
+    const url = `${this.baseUrl}${cleanEndpoint}`;
     const headers = {
       ...this.getHeaders(cartId, customerToken),
       ...(options.headers as Record<string, string>),
