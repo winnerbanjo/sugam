@@ -19,7 +19,6 @@ import {
   ChevronLeft,
   ChevronRight,
   X,
-  AlertTriangle,
 } from 'lucide-react';
 
 function SearchContent() {
@@ -218,17 +217,20 @@ function SearchContent() {
             <p className="text-xs font-bold text-sugam-muted">Scanning department store catalogue…</p>
           </div>
         ) : error ? (
-          <div className="bg-white rounded-2xl border border-red-200 p-8 text-center max-w-md mx-auto space-y-3">
-            <AlertTriangle className="w-8 h-8 text-red-500 mx-auto" />
-            <h3 className="font-bold text-sugam-text text-sm">Failed to load items</h3>
-            <p className="text-xs text-sugam-muted">{error}</p>
-            <button
-              onClick={() => router.refresh()}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sugam-plum text-white text-xs font-bold"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Retry</span>
-            </button>
+          <div className="bg-white rounded-2xl border border-neutral-200 p-8 text-center max-w-md mx-auto space-y-3 shadow-xs">
+            <h3 className="font-black text-black text-sm uppercase tracking-wider">Catalogue is Updating</h3>
+            <p className="text-xs text-neutral-500">
+              Department items are syncing. Please refresh in a moment to view the latest inventory.
+            </p>
+            <div className="pt-1">
+              <button
+                onClick={() => window.location.reload()}
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-black hover:bg-neutral-800 text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-xs"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Refresh Catalogue</span>
+              </button>
+            </div>
           </div>
         ) : products.length === 0 ? (
           /* Empty State: retain query, clear-search button, show departments */

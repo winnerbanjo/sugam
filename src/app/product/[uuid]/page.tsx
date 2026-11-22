@@ -9,7 +9,7 @@ import { Footer } from '@/components/layout/Footer';
 import { ProductDetailView } from '@/components/product/ProductDetailView';
 import { Product } from '@/types/nile';
 import { nile } from '@/lib/nile/client';
-import { AlertCircle, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -56,13 +56,10 @@ export default function ProductDetailPage() {
             <p className="text-xs font-bold text-sugam-muted">Fetching product details from Nile…</p>
           </div>
         ) : error || !product ? (
-          <div className="max-w-md mx-auto px-4 py-20 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-red-50 text-red-600 flex items-center justify-center mx-auto">
-              <AlertCircle className="w-7 h-7" />
-            </div>
-            <h1 className="text-xl font-bold text-sugam-plum">Product Unavailable</h1>
-            <p className="text-xs text-sugam-muted leading-relaxed">
-              {error || 'This item may have been moved, unpublished, or discontinued by the merchant.'}
+          <div className="max-w-md mx-auto px-4 py-20 text-center space-y-3">
+            <h1 className="text-xl font-black text-black uppercase tracking-tight">Product Unavailable</h1>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              This item may have been moved, unpublished, or is currently being restocked.
             </p>
             <div className="pt-2 flex justify-center gap-3">
               <button
