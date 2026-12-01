@@ -65,7 +65,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
       if (mounted && res.available && res.sizeGuide) {
         setSizeGuide(res.sizeGuide);
       }
-    });
+    }).catch((err) => console.error('Could not load Nile size guide:', err));
 
     if (product.category?.uuid) {
       nile.listProducts({ category: product.category.uuid, limit: 6 }).then((res) => {
@@ -74,7 +74,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
           const others = res.products.filter((p) => p.uuid !== product.uuid);
           setRelatedProducts(others.slice(0, 4));
         }
-      });
+      }).catch((err) => console.error('Could not load related Nile products:', err));
     }
 
     return () => {

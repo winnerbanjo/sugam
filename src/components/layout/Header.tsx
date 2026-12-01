@@ -39,7 +39,7 @@ export function Header() {
     let mounted = true;
     nile.listCategories().then((cats) => {
       if (mounted) setCategories(cats);
-    });
+    }).catch((err) => console.error('Could not load Nile departments for navigation:', err));
     return () => {
       mounted = false;
     };
@@ -59,15 +59,15 @@ export function Header() {
           {/* Official Brand Logo & Wordmark */}
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
             <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full overflow-hidden bg-black ring-1 ring-neutral-800 flex items-center justify-center shrink-0 shadow-sm group-hover:ring-black transition-all">
-              <img
-                src="/images/logo.jpg"
-                alt="SUGAM"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform"
-              />
+              {store?.logo ? (
+                <img src={store.logo} alt={store.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+              ) : (
+                <span className="text-white text-[9px] font-black">{store?.name?.slice(0, 5) || 'STORE'}</span>
+              )}
             </div>
             <div className="flex flex-col">
               <span className="text-xl sm:text-2xl font-black tracking-[0.2em] text-black uppercase leading-none">
-                SUGAM
+                {store?.name || 'Store'}
               </span>
               <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-neutral-400 mt-0.5">
                 Department Store
@@ -85,7 +85,7 @@ export function Header() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search SUGAM across fashion, gadgets, home and more..."
+                placeholder={`Search ${store?.name || 'store'} catalogue...`}
                 className="w-full bg-sugam-bg hover:bg-white focus:bg-white text-sugam-text placeholder:text-sugam-muted/70 text-sm font-medium pl-11 pr-24 py-2.5 sm:py-3 rounded-full border border-sugam-border focus:border-sugam-plum focus:ring-2 focus:ring-sugam-plum/10 outline-none transition-all shadow-inner"
               />
               <Search className="w-5 h-5 text-sugam-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -144,7 +144,7 @@ export function Header() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search SUGAM"
+                placeholder={`Search ${store?.name || 'store'}`}
               className="w-full bg-sugam-bg text-sugam-text placeholder:text-sugam-muted text-sm font-medium pl-10 pr-20 py-2.5 rounded-full border border-sugam-border focus:border-sugam-plum focus:bg-white outline-none transition-all shadow-inner"
             />
             <Search className="w-4 h-4 text-sugam-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />

@@ -7,13 +7,13 @@ import { BottomNav } from '@/components/layout/BottomNav';
 import { Footer } from '@/components/layout/Footer';
 import { useStore } from '@/context/StoreContext';
 import { formatMoney } from '@/lib/nile/config';
-import { Truck, Clock, ShieldCheck, MapPin, AlertCircle } from 'lucide-react';
+import { Truck, Clock, ShieldCheck, AlertCircle } from 'lucide-react';
 
 export default function DeliveryPage() {
   const { store, currency } = useStore();
   const shipping = store?.settings?.shipping;
-  const freeThreshold = shipping?.freeShippingThreshold || 75000;
-  const standardFee = shipping?.defaultShippingFee || 3500;
+  const freeThreshold = shipping?.freeShippingThreshold;
+  const standardFee = shipping?.defaultShippingFee;
 
   return (
     <div className="min-h-screen flex flex-col bg-sugam-bg text-sugam-text">
@@ -39,12 +39,18 @@ export default function DeliveryPage() {
               <span className="text-xs font-bold uppercase text-neutral-500 block mb-1">
                 Active Shipping Rule
               </span>
-              <p className="text-sm font-bold text-black">
-                Free Delivery on all orders of {formatMoney(freeThreshold, currency)} and above.
-              </p>
-              <p className="text-xs text-neutral-500 mt-0.5">
-                Standard delivery rate for smaller orders: {formatMoney(standardFee, currency)}.
-              </p>
+              {shipping ? (
+                <>
+                  <p className="text-sm font-bold text-black">
+                    {freeThreshold != null ? `Free delivery on orders of ${formatMoney(freeThreshold, currency)} and above.` : 'Free delivery threshold is not set.'}
+                  </p>
+                  <p className="text-xs text-neutral-500 mt-0.5">
+                    {shipping.feeActive && standardFee !== undefined ? `Standard delivery rate: ${formatMoney(standardFee, currency)}.` : shipping.feeActive ? 'Standard delivery rate is not configured.' : 'Delivery fees are disabled by the store.'}
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm font-bold text-black">Shipping rules are not available from Nile.</p>
+              )}
             </div>
             <Link
               href="/search"
@@ -60,15 +66,8 @@ export default function DeliveryPage() {
               <span>Dispatch & Delivery Schedules</span>
             </h2>
             <ul className="space-y-2 text-xs sm:text-sm list-disc pl-5 text-neutral-500">
-              <li>
-                <strong className="text-black">Lagos Island & Mainland:</strong> Orders confirmed before 1:00 PM WAT typically arrive within 24 to 48 business hours.
-              </li>
-              <li>
-                <strong className="text-black">Abuja & Port Harcourt:</strong> Courier transit averages 2 to 3 business days.
-              </li>
-              <li>
-                <strong className="text-black">Other States & Regional Zones:</strong> Dispatched via partner freight networks within 3 to 5 business days.
-              </li>
+              <li>Delivery timing depends on the merchant&apos;s fulfillment rules and the destination supplied at checkout.</li>
+              <li>Any available shipping price and free delivery threshold shown here come from the live Nile store configuration.</li>
             </ul>
           </section>
 
@@ -90,10 +89,10 @@ export default function DeliveryPage() {
           <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
             <p className="font-bold flex items-center gap-1.5">
               <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>Client Handover Item &mdash; Shipping Zone Configurations</span>
+              <span>Nile Shipping Configuration</span>
             </p>
             <p className="text-amber-800">
-              Where customized delivery rates apply per LGA or state, configure additional shipping zones in Nile Dashboard (<code>Settings &rarr; Shipping & Delivery</code>). The storefront pulls active thresholds automatically.
+              If this store needs location-specific delivery rates, configure shipping zones in Nile before accepting checkout orders.
             </p>
           </div>
         </div>

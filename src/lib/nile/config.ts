@@ -1,13 +1,9 @@
 // Nile Storefront Configuration & Helpers
 
 export const NILE_API_BASE = process.env.NEXT_PUBLIC_NILE_API_URL || 'https://api.nile.ng';
-export const NILE_API_KEY = process.env.NEXT_PUBLIC_NILE_API_KEY || process.env.NILE_API_KEY || '';
+export const NILE_API_KEY = process.env.NEXT_PUBLIC_NILE_API_KEY || '';
 
 export const DEFAULT_CURRENCY = 'NGN';
-
-export function isLiveMode(): boolean {
-  return Boolean(NILE_API_KEY && NILE_API_KEY.trim() !== '');
-}
 
 /**
  * Format monetary amounts according to store currency.

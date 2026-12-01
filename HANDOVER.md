@@ -62,11 +62,11 @@ All Nile interactions are unified in a single typed integration client:
 
 ## 3. Client Pre-Launch Checklist
 
-To switch the storefront from isolated preview mode to live Nile production:
+The storefront is live-data-only. Configure the publishable key locally and in the hosting environment:
 
 | Item | Status | Action Required by Client / Merchant |
 | :--- | :--- | :--- |
-| **Nile Publishable Key** | ⏳ Pending Key | Copy `pk_live_...` from **Nile Dashboard &rarr; Apps &rarr; API keys** and set `NEXT_PUBLIC_NILE_API_KEY` in production environment. |
+| **Nile Publishable Key** | ✅ Live locally | Set `NEXT_PUBLIC_NILE_API_KEY` in the production environment. The local key is stored in ignored `.env.local`. |
 | **Allowed Origins** | ⏳ Domain Config | Add the staging and production domains (e.g. `https://sugam.ng`, `https://staging.sugam.ng`) to **Nile Dashboard &rarr; Apps &rarr; API keys &rarr; Allowed origins** to avoid 403 `origin_not_allowed`. |
 | **Payment Gateway** | ⏳ Merchant Config | Connect Paystack (or preferred provider) in **Nile Dashboard &rarr; Settings &rarr; Payment Gateways** and toggle live keys. |
 | **Delivery Rules** | ⏳ Merchant Config | Define shipping fees and free delivery threshold in **Nile Dashboard &rarr; Settings &rarr; Shipping & Delivery**. (Storefront defaults to threshold `₦75,000`). |
@@ -91,7 +91,7 @@ cd sugam
 # 2. Configure environment
 cp .env.example .env.local
 
-# Add your publishable key in .env.local:
+# Add your live publishable key in .env.local:
 # NEXT_PUBLIC_NILE_API_KEY=pk_live_...
 # NEXT_PUBLIC_NILE_API_URL=https://api.nile.ng
 

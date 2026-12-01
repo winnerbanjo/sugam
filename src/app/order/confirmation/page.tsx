@@ -29,7 +29,6 @@ function ConfirmationContent() {
 
   const orderId = searchParams.get('orderId');
   const reference = searchParams.get('reference') || searchParams.get('trxref') || '';
-  const mockGateway = searchParams.get('mockGateway') === 'true';
 
   const [paymentStatus, setPaymentStatus] = useState<'CONFIRMED' | 'PENDING' | 'FAILED'>('PENDING');
   const [matchedOrder, setMatchedOrder] = useState<CustomerOrder | null>(null);
@@ -53,9 +52,6 @@ function ConfirmationContent() {
             setPaymentStatus('PENDING');
           }
         }
-      } else if (mockGateway) {
-        // Preview mode simulated gateway response
-        setPaymentStatus('CONFIRMED');
       } else {
         // Without an authoritative status confirmation from Nile, we remain in PENDING
         setPaymentStatus('PENDING');

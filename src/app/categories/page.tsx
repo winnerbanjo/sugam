@@ -13,12 +13,18 @@ import { Layers, ArrowRight, ChevronRight } from 'lucide-react';
 export default function CategoriesPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
     nile.listCategories().then((res) => {
       if (mounted) {
         setCategories(res);
+        setIsLoading(false);
+      }
+    }).catch((err: unknown) => {
+      if (mounted) {
+        setError(err instanceof Error ? err.message : 'Could not load live departments from Nile.');
         setIsLoading(false);
       }
     });
@@ -54,6 +60,10 @@ export default function CategoriesPage() {
             <div className="w-10 h-10 border-4 border-neutral-200 border-t-black rounded-full animate-spin mx-auto mb-3" />
             <p className="text-xs font-bold text-neutral-500">Loading departments…</p>
           </div>
+        ) : error ? (
+          <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">Could not load live Nile departments: {error}</div>
+        ) : categories.length === 0 ? (
+          <p className="py-12 text-center text-sm text-sugam-muted">No departments are currently published in Nile.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {categories.map((cat) => (

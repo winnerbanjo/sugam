@@ -36,10 +36,10 @@ export default function CartPage() {
   } = useCart();
   const { currency, store } = useStore();
 
-  const freeShippingThreshold = store?.settings?.shipping?.freeShippingThreshold || 75000;
+  const freeShippingThreshold = store?.settings?.shipping?.freeShippingThreshold;
   const subtotal = cart?.total || 0;
-  const qualifiesForFreeShipping = subtotal >= freeShippingThreshold;
-  const amountToFreeShipping = Math.max(0, freeShippingThreshold - subtotal);
+  const qualifiesForFreeShipping = freeShippingThreshold != null && subtotal >= freeShippingThreshold;
+  const amountToFreeShipping = freeShippingThreshold != null ? Math.max(0, freeShippingThreshold - subtotal) : 0;
 
   return (
     <div className="min-h-screen flex flex-col bg-sugam-bg text-sugam-text">
@@ -92,7 +92,7 @@ export default function CartPage() {
         )}
 
         {/* Free Shipping Progress Indicator */}
-        {subtotal > 0 && freeShippingThreshold > 0 && (
+        {subtotal > 0 && freeShippingThreshold != null && freeShippingThreshold > 0 && (
           <div className="bg-white rounded-2xl border border-neutral-200 p-4">
             <div className="flex items-center gap-2 text-xs font-bold mb-2">
               <Truck className="w-4 h-4 text-black" />
@@ -284,7 +284,7 @@ export default function CartPage() {
                 <div className="flex items-center justify-between">
                   <span className="text-sugam-muted">Estimated Delivery</span>
                   <span className="font-bold">
-                    {qualifiesForFreeShipping ? (
+                    {freeShippingThreshold != null && qualifiesForFreeShipping ? (
                       <span className="text-emerald-700">FREE</span>
                     ) : (
                       'Calculated at checkout'

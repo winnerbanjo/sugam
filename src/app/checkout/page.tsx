@@ -33,19 +33,24 @@ export default function CheckoutPage() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
-  const [city, setCity] = useState('Lagos');
-  const [state, setState] = useState('Lagos');
-  const [country, setCountry] = useState('NG');
-  const [deliveryZone, setDeliveryZone] = useState('Lagos Mainland & Island');
+  const [city, setCity] = useState('');
+  const [state, setState] = useState('');
+  const [country, setCountry] = useState(store?.contact?.country || '');
 
   // Authoritative Delivery Fee calculation
   // "Where delivery rates require merchant configuration, make that a launch dependency. Never silently default an unknown delivery charge to zero."
   const shippingSettings = store?.settings?.shipping;
-  const configuredFee = shippingSettings?.defaultShippingFee || 3500;
-  const freeThreshold = shippingSettings?.freeShippingThreshold || 75000;
   const subtotal = cart?.total || 0;
-  const shippingFee = (shippingSettings?.feeActive && subtotal >= freeThreshold) ? 0 : configuredFee;
-  const expectedGrandTotal = subtotal + shippingFee;
+  const shippingConfigured = Boolean(
+    shippingSettings && (!shippingSettings.feeActive || shippingSettings.defaultShippingFee !== undefined)
+  );
+  const freeThreshold = shippingSettings?.freeShippingThreshold;
+  const shippingFee = !shippingSettings?.feeActive
+    ? 0
+    : freeThreshold != null && subtotal >= freeThreshold
+      ? 0
+      : shippingSettings?.defaultShippingFee ?? null;
+  const expectedGrandTotal = subtotal + (shippingFee ?? 0);
 
   // Checkout workflow state
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -130,9 +135,8 @@ export default function CheckoutPage() {
             variantId: line.variantID || undefined,
           };
         }),
-        shippingFee,
+        shippingFee: shippingFee ?? 0,
         shippingAddress: `${address.trim()}, ${city.trim()}, ${state.trim()}`,
-        shippingZoneName: deliveryZone,
         subtotalAmount: subtotal,
         grandTotal: expectedGrandTotal,
       };
@@ -353,10 +357,10 @@ export default function CheckoutPage() {
                   <div className="p-3 rounded-xl border border-sugam-border bg-sugam-bg flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <Truck className="w-4 h-4 text-black" />
-                      <span className="font-semibold text-sugam-plum">{deliveryZone}</span>
+                      <span className="font-semibold text-sugam-plum">{shippingConfigured ? 'Nile store delivery settings' : 'Rate unavailable'}</span>
                     </div>
                     <span className="font-black text-sugam-plum">
-                      {shippingFee === 0 ? 'FREE' : formatMoney(shippingFee, currency)}
+                      {!shippingConfigured ? 'Unavailable' : shippingFee === 0 ? 'FREE' : formatMoney(shippingFee, currency)}
                     </span>
                   </div>
                 </div>
@@ -433,7 +437,7 @@ export default function CheckoutPage() {
               <div className="flex items-center justify-between">
                 <span className="text-sugam-muted">Applicable Delivery Fee</span>
                 <span className="font-bold text-sugam-plum">
-                  {shippingFee === 0 ? <span className="text-emerald-700">FREE</span> : formatMoney(shippingFee, currency)}
+                  {!shippingConfigured ? 'Unavailable' : shippingFee === 0 ? <span className="text-emerald-700">FREE</span> : formatMoney(shippingFee, currency)}
                 </span>
               </div>
 
@@ -451,7 +455,7 @@ export default function CheckoutPage() {
             {/* Commit & Pay Button */}
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || !shippingConfigured}
               className="w-full flex items-center justify-center gap-2 py-4 px-6 rounded-xl bg-sugam-plum hover:bg-sugam-plum-dark text-white text-sm font-bold shadow-md hover:shadow-lg transition-all disabled:opacity-50 active:scale-98"
             >
               {isSubmitting ? (
@@ -464,6 +468,9 @@ export default function CheckoutPage() {
                 </>
               )}
             </button>
+            {!shippingConfigured && (
+              <p className="text-xs text-amber-800 text-center">Nile has not configured a delivery rate for this store. Checkout is unavailable until the merchant adds shipping settings.</p>
+            )}
 
             <p className="text-[11px] text-sugam-muted text-center pt-2 leading-relaxed">
               By confirming, your order will be provisioned directly in Nile and you will be transferred to complete secure card or transfer authentication.

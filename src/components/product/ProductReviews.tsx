@@ -13,6 +13,7 @@ interface ProductReviewsProps {
 export function ProductReviews({ productId, productName }: ProductReviewsProps) {
   const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
   // Form state
@@ -31,8 +32,11 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
         setReviews(res.reviews || []);
         setIsLoading(false);
       }
-    }).catch(() => {
-      if (mounted) setIsLoading(false);
+    }).catch((err: unknown) => {
+      if (mounted) {
+        setLoadError(err instanceof Error ? err.message : 'Could not load reviews from Nile.');
+        setIsLoading(false);
+      }
     });
     return () => {
       mounted = false;
@@ -123,6 +127,8 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
       <div className="mt-6">
         {isLoading ? (
           <div className="py-8 text-center text-xs text-sugam-muted">Loading reviews…</div>
+        ) : loadError ? (
+          <div role="alert" className="text-center py-8 text-sm text-amber-800">Could not load live reviews: {loadError}</div>
         ) : reviews.length === 0 ? (
           <div className="text-center py-10 px-4">
             <div className="w-12 h-12 rounded-full bg-sugam-bg text-sugam-muted flex items-center justify-center mx-auto mb-3">

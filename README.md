@@ -37,13 +37,14 @@ Copy `.env.example` to `.env.local`:
 cp .env.example .env.local
 ```
 
-Configure your publishable key:
+Set the Nile publishable key in `.env.local` and configure the app origin in Nile:
 ```env
 NEXT_PUBLIC_NILE_API_KEY=pk_live_...
 NEXT_PUBLIC_NILE_API_URL=https://api.nile.ng
 NEXT_PUBLIC_SUGAM_CURRENCY=NGN
 ```
-*(Leave `NEXT_PUBLIC_NILE_API_KEY` empty to run in built-in offline preview mode).*
+
+The storefront requires a live Nile key. It does not include seeded product, category, cart, order, review, or customer data. If Nile is unreachable or the key is missing, the storefront shows an error instead of demo content. Add the deployed origin to the key's allowed origins in Nile.
 
 ### 2. Development Server
 ```bash

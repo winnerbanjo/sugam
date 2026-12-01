@@ -39,6 +39,7 @@ export default function HomePage() {
   const [hasMoreExplore, setHasMoreExplore] = useState(true);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [pageLoading, setPageLoading] = useState(true);
+  const [pageError, setPageError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -63,12 +64,6 @@ export default function HomePage() {
           const featList: Product[] = [];
           if (featRes.products && featRes.products.length > 0) {
             featRes.products.forEach((p) => {
-              featList.push(p);
-              seenIds.add(p.uuid);
-            });
-          } else if (topRes.products && topRes.products.length > 0) {
-            // When no products are explicitly flagged is_featured=true in Nile dashboard, feature the top catalogue finds
-            topRes.products.slice(0, 6).forEach((p) => {
               featList.push(p);
               seenIds.add(p.uuid);
             });
@@ -99,6 +94,7 @@ export default function HomePage() {
         }
       } catch (err) {
         console.error('Failed to load homepage data:', err);
+        if (mounted) setPageError(err instanceof Error ? err.message : 'Could not load live catalogue data from Nile.');
       } finally {
         if (mounted) setPageLoading(false);
       }
@@ -138,19 +134,25 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 w-full space-y-6 sm:space-y-10 py-4 sm:py-6">
+        {pageLoading && <p className="text-center text-xs font-semibold text-sugam-muted">Loading live Nile catalogue…</p>}
+        {pageError && (
+          <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            Could not load the live Nile catalogue: {pageError}
+          </div>
+        )}
         {/* 3. Featured Brand Banner (Sleek Black & Liquid Chrome Aesthetic) */}
         <section className="relative rounded-2xl overflow-hidden bg-black text-white border border-neutral-800 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-12 items-center">
             <div className="p-6 sm:p-8 md:p-12 md:col-span-7 space-y-4 sm:space-y-5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-300 text-[10px] font-bold uppercase tracking-[0.25em]">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                <span>Department Store & Archive</span>
+                <span>{store?.name || 'Store'}</span>
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-tight leading-tight uppercase">
-                Curated Fashion & Statement Essentials
+                {store?.name || 'Store'}
               </h1>
               <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed font-normal">
-                Discover curated designer apparel, footwear, accessories and luxury goods with verified inventory authority and nationwide express delivery.
+                {store?.about || 'Browse current products, prices, and availability from the live Nile catalogue.'}
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link
@@ -171,11 +173,11 @@ export default function HomePage() {
 
             <div className="flex items-center justify-center p-6 md:p-8 md:col-span-5 relative">
               <div className="relative w-48 h-48 sm:w-60 sm:h-60 rounded-2xl overflow-hidden bg-black ring-1 ring-neutral-800 shadow-2xl flex items-center justify-center group">
-                <img
-                  src="/images/logo.jpg"
-                  alt="SUGAM Official Logo"
-                  className="w-full h-full object-contain p-2 group-hover:scale-105 transition-transform duration-500"
-                />
+                {store?.banner || store?.logo ? (
+                  <img src={store?.banner || store?.logo || ''} alt={store?.name || 'Store'} className="w-full h-full object-cover p-2 group-hover:scale-105 transition-transform duration-500" />
+                ) : (
+                  <span className="text-xl font-black tracking-[0.2em]">{store?.name || 'Store'}</span>
+                )}
               </div>
             </div>
           </div>

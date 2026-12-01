@@ -20,6 +20,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [store, setStore] = useState<StoreResponseObject | null>(null);
   const [status, setStatus] = useState<StoreStatusResponse | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     async function loadStore() {
@@ -28,10 +29,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           nile.getStoreStatus(),
           nile.getStore(),
         ]);
+        if (!statusData.livemode) {
+          throw new Error('Nile did not confirm that this storefront is using live mode.');
+        }
         setStatus(statusData);
         setStore(storeData);
       } catch (err) {
         console.error('Failed to load store data:', err);
+        setLoadError(
+          err instanceof Error ? err.message : (err as { message?: string })?.message || 'Could not connect to Nile.'
+        );
       } finally {
         setIsLoading(false);
       }
@@ -39,6 +46,30 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
     loadStore();
   }, []);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-sugam-bg flex items-center justify-center p-6 text-center">
+        <div>
+          <div className="w-10 h-10 border-4 border-sugam-plum/20 border-t-sugam-plum rounded-full animate-spin mx-auto mb-3" />
+          <p className="text-sm font-semibold text-sugam-text">Connecting to Nile…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError || !status || !store) {
+    return (
+      <div className="min-h-screen bg-sugam-bg flex items-center justify-center p-6 text-center">
+        <div className="max-w-md bg-white rounded-2xl p-8 border border-sugam-border shadow-sm">
+          <AlertTriangle className="w-8 h-8 text-amber-600 mx-auto mb-3" />
+          <h1 className="text-lg font-bold text-sugam-text">Store data unavailable</h1>
+          <p className="text-sm text-sugam-muted mt-2">{loadError || 'Nile did not return live store data.'}</p>
+          <p className="text-xs text-sugam-muted mt-3">Check the live Nile API key, store status, and allowed origins.</p>
+        </div>
+      </div>
+    );
+  }
 
   // Handle Paused or Unavailable Storefront
   if (!isLoading && status && status.state !== 'active') {
@@ -50,7 +81,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         <header className="max-w-md mx-auto w-full pt-12 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-full overflow-hidden bg-black ring-1 ring-neutral-800 flex items-center justify-center shrink-0">
-              <img src="/images/logo.jpg" alt="SUGAM" className="w-full h-full object-cover" />
+              {storeInfo.logo ? <img src={storeInfo.logo} alt={storeInfo.name} className="w-full h-full object-cover" /> : <Store className="w-5 h-5" />}
             </div>
             <span className="text-2xl font-black tracking-[0.2em] text-black uppercase">SUGAM</span>
           </div>
@@ -121,7 +152,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     );
   }
 
-  const currency = store?.currency?.base || 'NGN';
+  const currency = store.currency?.base || 'NGN';
   const storeNotice = store?.settings?.storeNotice || status?.store?.notice || null;
 
   return (
