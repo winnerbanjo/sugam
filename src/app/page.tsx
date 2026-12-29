@@ -183,6 +183,19 @@ export default function HomePage() {
           </div>
         </section>
 
+        <nav aria-label="Shop collections" className="grid grid-cols-3 gap-2 sm:gap-3">
+          {['MADE IN SUGAM', 'ROCKERS FASHION', 'BALENCIAGA'].map((label) => {
+            const category = categories.find((item) => item.name.trim().toUpperCase() === label);
+            const href = category ? `/search?category=${encodeURIComponent(category.uuid)}` : `/search?q=${encodeURIComponent(label)}`;
+            return (
+              <Link key={label} href={href} className="group flex min-h-20 items-center justify-center gap-3 rounded-xl border border-neutral-700 bg-black px-2 py-4 text-center text-white shadow-sm transition hover:border-neutral-500 hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:min-h-24 sm:justify-between sm:rounded-2xl sm:px-5">
+                <span className="font-serif text-xs font-bold tracking-wide sm:text-lg">{label}</span>
+                <ArrowRight className="hidden h-5 w-5 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-1 sm:block" />
+              </Link>
+            );
+          })}
+        </nav>
+
         {/* 4. Shop by Category (Horizontal browsing on mobile & All categories link) */}
         {categories.length > 0 && (
           <section>
