@@ -140,27 +140,46 @@ export default function HomePage() {
             Could not load the catalogue. Please try again.
           </div>
         )}
-        {/* Brand collections */}
-        <section className="relative isolate overflow-hidden rounded-2xl border border-neutral-400 shadow-lg">
-          <div className="absolute inset-0 -z-10" style={{
-            background: 'radial-gradient(ellipse at 15% 10%, #fff 0%, transparent 38%), radial-gradient(ellipse at 75% 90%, #fff 0%, transparent 34%), repeating-linear-gradient(155deg, #b9b9b9 0%, #f5f5f5 8%, #a8a8a8 15%, #e8e8e8 23%, #fff 29%, #a7a7a7 37%)'
-          }} />
-          <div className="flex min-h-[160px] items-center justify-center gap-3 px-3 py-4 sm:min-h-[280px] sm:gap-8 sm:px-10 lg:justify-between lg:px-16">
-            <Link href={categories.find((item) => /^(made in )?sugam$/i.test(item.name.trim())) ? `/search?category=${encodeURIComponent(categories.find((item) => /^(made in )?sugam$/i.test(item.name.trim()))!.uuid)}` : "/search?q=SUGAM"} className="group relative flex h-24 w-24 shrink-0 sm:h-52 sm:w-52 flex-col items-center justify-center overflow-hidden rounded-full border-[3px] border-[#d2ae69] bg-black shadow-xl transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:h-52 sm:w-52">
-              <img src="/images/logo.jpg" alt="" className="absolute inset-0 h-full w-full object-cover opacity-65" />
-              <span className="relative rounded-full bg-black/65 px-3 py-1 text-center font-serif text-sm font-bold uppercase leading-tight text-[#f5d69a] sm:text-2xl">Made in<br />SUGAM</span>
-            </Link>
-            <nav aria-label="Shop brand collections" className="flex flex-1 flex-wrap items-center justify-center gap-2 sm:gap-5">
-              {['Balenciaga', 'Rockers'].map((brand) => {
-                const category = categories.find((item) => item.name.trim().toLowerCase() === brand.toLowerCase());
-                const href = category ? `/search?category=${encodeURIComponent(category.uuid)}` : `/search?q=${encodeURIComponent(brand)}`;
-                return (
-                  <Link key={brand} href={href} className="rounded-[50%] border-2 border-[#d2ae69] bg-black px-3 py-2 font-serif text-sm sm:px-5 sm:py-3 sm:text-base font-semibold text-white shadow-[0_4px_8px_rgba(0,0,0,0.4)] transition hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 sm:px-9 sm:py-4 sm:text-2xl">
-                    {brand}
-                  </Link>
-                );
-              })}
-            </nav>
+        {/* 3. Featured Brand Banner (Sleek Black & Liquid Chrome Aesthetic) */}
+        <section className="relative rounded-2xl overflow-hidden bg-black text-white border border-neutral-800 shadow-xl">
+          <div className="grid grid-cols-1 md:grid-cols-12 items-center">
+            <div className="p-6 sm:p-8 md:p-12 md:col-span-7 space-y-4 sm:space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700 text-neutral-300 text-[10px] font-bold uppercase tracking-[0.25em]">
+                <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                <span>{store?.name || 'Store'}</span>
+              </div>
+              <h1 className="text-2xl sm:text-3xl lg:text-5xl font-black tracking-tight leading-tight uppercase">
+                {store?.name || 'Store'}
+              </h1>
+              <p className="text-xs sm:text-sm text-neutral-400 max-w-md leading-relaxed font-normal">
+                {store?.about || 'Browse current products, prices, and availability from the live Nile catalogue.'}
+              </p>
+              <div className="pt-2 flex flex-wrap items-center gap-3">
+                <Link
+                  href="/search?sortBy=topSellers"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-neutral-200 text-black text-xs font-black uppercase tracking-wider transition-all shadow-md active:scale-95"
+                >
+                  <span>Shop Best Sellers</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/categories"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                >
+                  All Departments
+                </Link>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-center p-6 md:p-8 md:col-span-5 relative">
+              <div className="relative w-48 h-48 sm:w-60 sm:h-60 rounded-2xl overflow-hidden bg-black ring-1 ring-neutral-800 shadow-2xl flex items-center justify-center group">
+                {store?.banner || store?.logo ? (
+                  <img src={store?.banner || store?.logo || ''} alt={store?.name || 'Store'} className="w-full h-full object-cover p-2 group-hover:scale-105 transition-transform duration-500" />
+                ) : (
+                  <span className="text-xl font-black tracking-[0.2em]">{store?.name || 'Store'}</span>
+                )}
+              </div>
+            </div>
           </div>
         </section>
 
