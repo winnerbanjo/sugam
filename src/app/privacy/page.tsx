@@ -42,9 +42,9 @@ export default function PrivacyPage() {
           </section>
 
           <section className="space-y-3 pt-4 border-t border-sugam-divider">
-            <h2 className="text-base font-bold text-sugam-plum">3. Nile Storefront Data Governance</h2>
+            <h2 className="text-base font-bold text-sugam-plum">3. Storage and Security</h2>
             <p className="text-xs sm:text-sm text-sugam-muted leading-relaxed">
-              SUGAM operates on the Nile commerce infrastructure (`https://api.nile.ng`). Catalog data, customer orders, and cart handles are maintained within secure server-side databases protected by API token scoping.
+              We use your information to manage your account, cart and orders. Access to this information is limited to providing store services.
             </p>
           </section>
 

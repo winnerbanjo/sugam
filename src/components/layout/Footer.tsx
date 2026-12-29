@@ -204,7 +204,7 @@ export function Footer() {
 
         {/* Bottom Notice */}
         <div className="mt-12 pt-6 border-t border-sugam-divider flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sugam-muted">
-          <p>© {new Date().getFullYear()} SUGAM. Connected to Nile Commerce Engine.</p>
+          <p>© {new Date().getFullYear()} SUGAM. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/about" className="hover:text-sugam-text">
               About SUGAM

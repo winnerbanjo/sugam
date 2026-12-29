@@ -53,7 +53,7 @@ export default function ProductDetailPage() {
         {isLoading ? (
           <div className="max-w-7xl mx-auto px-4 py-24 text-center">
             <div className="w-10 h-10 border-4 border-sugam-plum/20 border-t-sugam-plum rounded-full animate-spin mx-auto mb-3" />
-            <p className="text-xs font-bold text-sugam-muted">Fetching product details from Nile…</p>
+            <p className="text-xs font-bold text-sugam-muted">Loading product details…</p>
           </div>
         ) : error || !product ? (
           <div className="max-w-md mx-auto px-4 py-20 text-center space-y-3">

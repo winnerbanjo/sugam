@@ -37,7 +37,7 @@ export default function TermsPage() {
           <section className="space-y-3 pt-4 border-t border-sugam-divider">
             <h2 className="text-base font-bold text-sugam-plum">2. Pricing & Catalog Authority</h2>
             <p className="text-xs sm:text-sm text-sugam-muted leading-relaxed">
-              All prices, promotions, discount deadlines, and stock quantities are authoritative and verified directly by the Nile backend service. In the rare event of a pricing or stock disparity between cached display data and authoritative checkout computation, the authoritative amount provided by the API will be presented for customer review before final payment.
+              Prices, promotions and stock are subject to confirmation at checkout. In the rare event of a pricing or stock disparity between cached display data and authoritative checkout computation, the authoritative amount provided by the API will be presented for customer review before final payment.
             </p>
           </section>
 

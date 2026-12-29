@@ -91,7 +91,7 @@ function ConfirmationContent() {
               </div>
               <h1 className="text-2xl font-black text-sugam-plum">Payment Confirmed</h1>
               <p className="text-xs text-sugam-muted max-w-md mx-auto leading-relaxed">
-                Your order has been authoritatively verified by Nile and forwarded to our warehouse fulfillment team for packaging.
+                Your payment is confirmed and your order is being prepared.
               </p>
             </div>
           ) : paymentStatus === 'FAILED' ? (
@@ -111,7 +111,7 @@ function ConfirmationContent() {
               </div>
               <h1 className="text-2xl font-black text-sugam-plum">Payment Pending Verification</h1>
               <p className="text-xs text-sugam-muted max-w-md mx-auto leading-relaxed">
-                We have registered your order return from the gateway. In accordance with Nile security rules, payment confirmation requires trusted status reconciliation.
+                Your payment is being checked. Please keep your order reference for your records.
               </p>
             </div>
           )}

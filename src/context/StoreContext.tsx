@@ -124,8 +124,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         <div className="max-w-md bg-white rounded-2xl p-8 border border-sugam-border shadow-sm">
           <AlertTriangle className="w-8 h-8 text-amber-600 mx-auto mb-3" />
           <h1 className="text-lg font-bold text-sugam-text">Store data unavailable</h1>
-          <p className="text-sm text-sugam-muted mt-2">{loadError || 'Nile did not return live store data.'}</p>
-          <p className="text-xs text-sugam-muted mt-3">Check the live Nile API key, store status, and allowed origins.</p>
+          <p className="text-sm text-sugam-muted mt-2">Please try again shortly.</p>
+          <p className="text-xs text-sugam-muted mt-3">If the problem continues, please contact support.</p>
         </div>
       </div>
     );
@@ -206,7 +206,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         </main>
 
         <footer className="max-w-md mx-auto w-full pb-8 text-center text-xs text-sugam-muted">
-          Powered by Nile Commerce Infrastructure • {new Date().getFullYear()} SUGAM
+          © {new Date().getFullYear()} SUGAM
         </footer>
       </div>
     );

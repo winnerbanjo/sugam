@@ -49,7 +49,7 @@ export default function DeliveryPage() {
                   </p>
                 </>
               ) : (
-                <p className="text-sm font-bold text-black">Shipping rules are not available from Nile.</p>
+                <p className="text-sm font-bold text-black">Shipping information is currently unavailable.</p>
               )}
             </div>
             <Link
@@ -67,7 +67,7 @@ export default function DeliveryPage() {
             </h2>
             <ul className="space-y-2 text-xs sm:text-sm list-disc pl-5 text-neutral-500">
               <li>Delivery timing depends on the merchant&apos;s fulfillment rules and the destination supplied at checkout.</li>
-              <li>Any available shipping price and free delivery threshold shown here come from the live Nile store configuration.</li>
+              <li>Delivery charges are shown at checkout.</li>
             </ul>
           </section>
 
@@ -85,16 +85,7 @@ export default function DeliveryPage() {
             </p>
           </section>
 
-          {/* Handover Notice */}
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1">
-            <p className="font-bold flex items-center gap-1.5">
-              <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>Nile Shipping Configuration</span>
-            </p>
-            <p className="text-amber-800">
-              If this store needs location-specific delivery rates, configure shipping zones in Nile before accepting checkout orders.
-            </p>
-          </div>
+
         </div>
       </main>
 

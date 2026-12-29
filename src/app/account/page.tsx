@@ -124,7 +124,7 @@ export default function AccountPage() {
               </h1>
               <p className="text-xs text-sugam-muted leading-relaxed">
                 {step === 'ENTER_EMAIL'
-                  ? 'Access your profile and order history using Nile passwordless email login.'
+                  ? 'Access your profile and order history with an email verification code.'
                   : `Enter the 6-digit code sent to ${emailInput}.`}
               </p>
             </div>
@@ -216,9 +216,7 @@ export default function AccountPage() {
               </form>
             )}
 
-            <div className="pt-4 border-t border-sugam-divider text-center text-[11px] text-sugam-muted">
-              Powered by Nile passwordless customer authentication infrastructure.
-            </div>
+
           </div>
         ) : (
           /* Signed In Dashboard: Profile & Orders */

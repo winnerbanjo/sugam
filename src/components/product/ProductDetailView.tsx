@@ -426,7 +426,7 @@ export function ProductDetailView({ product }: ProductDetailViewProps) {
             <div className="flex items-start gap-3 border-t border-sugam-divider pt-3">
               <ShieldCheck className="w-4 h-4 text-black shrink-0 mt-0.5" />
               <div>
-                <p className="font-bold text-black">Nile Authorised Merchant</p>
+                <p className="font-bold text-black">Product information</p>
                 <p className="text-neutral-500">
                   Prices, promotions and inventory verified in real time.
                 </p>

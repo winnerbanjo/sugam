@@ -134,10 +134,10 @@ export default function HomePage() {
       <Header />
 
       <main className="flex-1 max-w-7xl mx-auto px-3 sm:px-6 w-full space-y-6 sm:space-y-10 py-4 sm:py-6">
-        {pageLoading && <p className="text-center text-xs font-semibold text-sugam-muted">Loading live Nile catalogue…</p>}
+        {pageLoading && <p className="text-center text-xs font-semibold text-sugam-muted">Loading catalogue…</p>}
         {pageError && (
           <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
-            Could not load the live Nile catalogue: {pageError}
+            Could not load the catalogue. Please try again.
           </div>
         )}
         {/* Brand collections */}

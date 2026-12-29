@@ -196,7 +196,7 @@ export function ProductReviews({ productId, productName }: ProductReviewsProps) 
               Review: {productName}
             </h3>
             <p className="text-xs text-sugam-muted mb-4">
-              Your feedback is verified by Nile and published to the department store catalog.
+              Share your experience with this product.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-3.5">

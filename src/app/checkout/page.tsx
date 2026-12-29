@@ -357,7 +357,7 @@ export default function CheckoutPage() {
                   <div className="p-3 rounded-xl border border-sugam-border bg-sugam-bg flex items-center justify-between text-xs">
                     <div className="flex items-center gap-2">
                       <Truck className="w-4 h-4 text-black" />
-                      <span className="font-semibold text-sugam-plum">{shippingConfigured ? 'Nile store delivery settings' : 'Rate unavailable'}</span>
+                      <span className="font-semibold text-sugam-plum">{shippingConfigured ? 'Store delivery settings' : 'Rate unavailable'}</span>
                     </div>
                     <span className="font-black text-sugam-plum">
                       {!shippingConfigured ? 'Unavailable' : shippingFee === 0 ? 'FREE' : formatMoney(shippingFee, currency)}
@@ -377,7 +377,7 @@ export default function CheckoutPage() {
                 <div className="flex items-center gap-3">
                   <CreditCard className="w-5 h-5 text-sugam-plum" />
                   <div>
-                    <p className="text-xs font-bold text-sugam-plum">Nile Connected Gateway (Paystack)</p>
+                    <p className="text-xs font-bold text-sugam-plum">Secure Payment</p>
                     <p className="text-[11px] text-sugam-muted">
                       Pay safely via Card, Bank Transfer, Apple Pay, or USSD
                     </p>
@@ -444,7 +444,7 @@ export default function CheckoutPage() {
               <div className="border-t border-sugam-divider pt-3 flex items-baseline justify-between">
                 <div>
                   <span className="text-sm font-extrabold text-sugam-plum">Grand Total</span>
-                  <p className="text-[10px] text-sugam-muted">Authoritative Nile verification</p>
+                  <p className="text-[10px] text-sugam-muted">Final total</p>
                 </div>
                 <span className="text-2xl font-black text-sugam-plum tracking-tight">
                   {formatMoney(expectedGrandTotal, currency)}
@@ -469,11 +469,11 @@ export default function CheckoutPage() {
               )}
             </button>
             {!shippingConfigured && (
-              <p className="text-xs text-amber-800 text-center">Nile has not configured a delivery rate for this store. Checkout is unavailable until the merchant adds shipping settings.</p>
+              <p className="text-xs text-amber-800 text-center">Delivery rates are currently unavailable. Please try again later.</p>
             )}
 
             <p className="text-[11px] text-sugam-muted text-center pt-2 leading-relaxed">
-              By confirming, your order will be provisioned directly in Nile and you will be transferred to complete secure card or transfer authentication.
+              After confirming, you will be directed to complete secure payment.
             </p>
           </div>
         </form>
@@ -489,7 +489,7 @@ export default function CheckoutPage() {
                 Authoritative Total Adjusted
               </h3>
               <p className="text-xs text-sugam-muted text-center leading-relaxed">
-                Nile re-calculated your order against the catalog price authority. The revised grand total is shown below for your review before you commit to payment:
+                Your order total has changed based on current catalogue prices. The revised grand total is shown below for your review before you commit to payment:
               </p>
 
               <div className="bg-sugam-bg p-4 rounded-xl border border-sugam-divider space-y-2 text-xs">

@@ -61,9 +61,9 @@ export default function CategoriesPage() {
             <p className="text-xs font-bold text-neutral-500">Loading departments…</p>
           </div>
         ) : error ? (
-          <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">Could not load live Nile departments: {error}</div>
+          <div role="alert" className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">Could not load departments. Please try again.</div>
         ) : categories.length === 0 ? (
-          <p className="py-12 text-center text-sm text-sugam-muted">No departments are currently published in Nile.</p>
+          <p className="py-12 text-center text-sm text-sugam-muted">No departments are currently available.</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {categories.map((cat) => (

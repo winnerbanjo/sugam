@@ -55,7 +55,7 @@ class NileClient {
     customerToken?: string | null
   ): Promise<T> {
     if (!this.apiKey) {
-      throw { status: 500, code: 'missing_api_key', message: 'Nile API key is not configured.' } satisfies ApiError;
+      throw { status: 500, code: 'missing_api_key', message: 'Store services are temporarily unavailable.' } satisfies ApiError;
     }
 
     const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
@@ -89,7 +89,7 @@ class NileClient {
       throw {
         status: res.status,
         code: errorData?.error?.code || (res.status === 503 ? 'store_paused' : 'api_error'),
-        message: errorData?.error?.message || errorData?.message || `Request failed with status ${res.status}`,
+        message: (errorData?.error?.message || errorData?.message || `Request failed with status ${res.status}`).replace(/nile/gi, 'the store'),
       } satisfies ApiError;
     }
 

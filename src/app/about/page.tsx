@@ -24,7 +24,7 @@ export default function AboutPage() {
             About SUGAM
           </h1>
           <p className="text-xs sm:text-sm text-neutral-500 max-w-xl mx-auto leading-relaxed">
-            A luxury, well-organised department store built for modern African retail and powered by Nile.
+            A department store for modern African retail.
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export default function AboutPage() {
             <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
               <ShieldCheck className="w-6 h-6 text-black mx-auto" />
               <h3 className="font-bold text-black text-xs uppercase tracking-wider">Authoritative Pricing</h3>
-              <p className="text-xs text-neutral-500">Prices, stock, and promotional discounts are verified by Nile servers.</p>
+              <p className="text-xs text-neutral-500">Prices, stock and promotional discounts are updated as you shop.</p>
             </div>
 
             <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200 space-y-2">
@@ -57,9 +57,7 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
-            <strong>Client Handover Note:</strong> The merchant may update this brand statement directly via the Nile Merchant Dashboard (<code>Settings &rarr; Store Profile</code>) and the storefront will reflect changes dynamically.
-          </div>
+
         </div>
       </main>
 

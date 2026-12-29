@@ -56,7 +56,7 @@ export default function CartPage() {
               </span>
             </h1>
             <p className="text-xs text-neutral-500 mt-0.5">
-              Live server-side cart synchronized with Nile inventory authority.
+              Your cart reflects current product prices and availability.
             </p>
           </div>
 
@@ -315,10 +315,7 @@ export default function CartPage() {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="pt-2 text-center text-[11px] text-neutral-500 flex items-center justify-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-black shrink-0" />
-                <span>Nile Verified Authoritative Checkout</span>
-              </div>
+
             </div>
           </div>
         )}
