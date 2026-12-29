@@ -125,6 +125,10 @@ export default function HomePage() {
     }
   };
 
+  const carouselCategories = categories.filter(
+    (category) => !['balenciaga', 'rockers fashion'].includes(category.name.trim().toLowerCase())
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-sugam-bg text-sugam-text">
       {/* 1. Store Notice */}
@@ -197,7 +201,7 @@ export default function HomePage() {
         </nav>
 
         {/* 4. Shop by Category (Horizontal browsing on mobile & All categories link) */}
-        {categories.length > 0 && (
+        {carouselCategories.length > 0 && (
           <section>
             <div className="flex items-center justify-between mb-3 sm:mb-4">
               <div className="flex items-center gap-2">
@@ -217,7 +221,7 @@ export default function HomePage() {
 
             {/* Category Tiles (Scrollable on mobile, grid on desktop) */}
             <div className="flex sm:grid sm:grid-cols-3 md:grid-cols-6 gap-3 overflow-x-auto no-scrollbar pb-1">
-              {categories.map((cat) => (
+              {carouselCategories.map((cat) => (
                 <Link
                   key={cat.uuid || cat.id}
                   href={`/search?category=${encodeURIComponent(cat.uuid)}`}
